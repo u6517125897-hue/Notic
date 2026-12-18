@@ -15,7 +15,13 @@ export function useReminderEngine(): ScheduledNotification[] {
   const [tick, setTick] = useState(0);
   useEffect(() => {
     const id = setInterval(() => setTick((t) => t + 1), 3 * 3_600_000);
-    return () => clearInterval(id);
+    // Coming back to the app (or tab) after a while: refresh with the latest forecast.
+    const onShow = () => document.visibilityState === 'visible' && setTick((t) => t + 1);
+    document.addEventListener('visibilitychange', onShow);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', onShow);
+    };
   }, []);
   useEffect(() => {
     let alive = true;

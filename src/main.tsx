@@ -9,6 +9,7 @@ import './styles/app.css';
 import './styles/screens.css';
 import { App } from './App';
 import { requestPersistentStorage } from './lib/platform';
+import { isNative } from './lib/native';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -16,7 +17,8 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 );
 
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+// The native apps ship the files inside the app, so they need no service worker.
+if ('serviceWorker' in navigator && import.meta.env.PROD && !isNative()) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => undefined);
   });

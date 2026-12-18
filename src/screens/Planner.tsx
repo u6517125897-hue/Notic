@@ -8,7 +8,7 @@ import { addDays, dayKey, dayKeyToStart, fmtDay, fmtDuration, fmtTime, startOfDa
 import { compass, fmtHeight, fmtSpeed, fmtTemp } from '../lib/format';
 import { sunTimes } from '../lib/astro/astro';
 import { weatherLabel } from '../lib/providers/openmeteo-conditions';
-import { buildIcs, downloadFile } from '../lib/notify/ics';
+import { buildIcs, exportCalendar } from '../lib/notify/ics';
 import { TideChart } from '../components/TideChart';
 import { ErrorBlock, LoadingBlock, SafetyNote } from '../components/DataNotice';
 import { IconAlert, IconBell, IconCalendar } from '../components/Icons';
@@ -249,7 +249,7 @@ function BestWindows({ loc, series, now, until, conditions }: { loc: CoastalLoca
       [{ id: `win:${w.arrive}`, reminderId: 'window', fireAt: w.arrive - HOUR, eventAt: w.arrive, locationId: loc.id, title: `${loc.name}: low-tide outing`, body: `Arrive ${fmtTime(w.arrive, tz, timeFormat)}, low tide ${fmtTime(w.cycle.low.t, tz, timeFormat)} (${fmtHeight(w.cycle.low.h, units)}), leave by ${fmtTime(w.leave, tz, timeFormat)}.` }],
       `${loc.name} tides`,
     ).replace(/DTEND:[^\r]+/, `DTEND:${new Date(w.leave).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')}`);
-    downloadFile(`low-tide-${dayKey(w.arrive, tz)}.ics`, ics);
+    void exportCalendar(`low-tide-${dayKey(w.arrive, tz)}.ics`, ics);
   };
 
   return (

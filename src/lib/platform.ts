@@ -1,4 +1,6 @@
 // Device and browser facts that change what the app can promise, especially on iPhone.
+import { isNative, nativePlatform, type NativePlatform } from './native';
+import { checkPermission } from './notify/scheduler';
 
 export function isIOS(): boolean {
   if (typeof navigator === 'undefined') return false;
@@ -12,6 +14,8 @@ export function isStandalone(): boolean {
 }
 
 export interface DeviceReport {
+  /** Running inside the Android or iOS app rather than a browser. */
+  native?: NativePlatform;
   ios: boolean;
   standalone: boolean;
   notifications: NotificationPermission | 'unsupported';
@@ -24,6 +28,21 @@ export interface DeviceReport {
 }
 
 export async function deviceReport(): Promise<DeviceReport> {
+  if (isNative()) {
+    const native = nativePlatform();
+    return {
+      native,
+      ios: native === 'ios',
+      standalone: true,
+      notifications: await checkPermission(),
+      serviceWorker: 'unsupported',
+      periodicSync: true,
+      storagePersisted: true,
+      online: navigator.onLine,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      userAgent: navigator.userAgent,
+    };
+  }
   let serviceWorker: DeviceReport['serviceWorker'] = 'unsupported';
   let periodicSync = false;
   if ('serviceWorker' in navigator) {
@@ -55,6 +74,7 @@ export async function deviceReport(): Promise<DeviceReport> {
  * Safari clears storage of sites not opened for a week unless they are on the Home Screen.
  */
 export async function requestPersistentStorage(): Promise<void> {
+  if (isNative()) return; // app storage is not evicted
   try {
     if (navigator.storage?.persist && !(await navigator.storage.persisted())) await navigator.storage.persist();
   } catch {

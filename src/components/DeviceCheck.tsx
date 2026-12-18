@@ -12,11 +12,11 @@ export function DeviceCheck() {
   }, []);
   if (!r) return null;
   const rows: [string, JSX.Element][] = [
-    ['Device', <span>{r.ios ? 'iPhone or iPad' : 'Other'}</span>],
-    ['Opened from', yes(r.standalone, 'Home Screen app', 'Browser tab')],
+    ['Device', <span>{r.native === 'android' ? 'Android' : r.ios ? 'iPhone or iPad' : 'Other'}</span>],
+    ['Opened from', yes(r.standalone, r.native ? 'Installed app' : 'Home Screen app', 'Browser tab')],
     ['Notifications', yes(r.notifications === 'granted', 'Allowed', r.notifications === 'unsupported' ? (r.ios ? 'Need Home Screen app' : 'Not supported') : r.notifications === 'denied' ? 'Blocked' : 'Not asked yet')],
-    ['Background alerts', yes(r.periodicSync, 'Supported', 'Calendar only')],
-    ['Offline support', yes(r.serviceWorker === 'active', 'Ready', r.serviceWorker === 'unsupported' ? 'Not supported' : 'Starting')],
+    ['Background alerts', yes(r.periodicSync, r.native ? 'Yes, app can be closed' : 'Supported', 'Calendar only')],
+    ['Offline support', r.native ? yes(true, 'Built into the app', '') : yes(r.serviceWorker === 'active', 'Ready', r.serviceWorker === 'unsupported' ? 'Not supported' : 'Starting')],
     ['Saved data kept', yes(r.storagePersisted === true || r.standalone, 'Yes', 'May be cleared after 7 days unused')],
     ['Connection', yes(r.online, 'Online', 'Offline')],
     ['Phone time zone', <span>{r.timezone}</span>],
