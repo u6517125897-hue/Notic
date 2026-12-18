@@ -20,6 +20,7 @@ export const IconAlert = (p: P) => (<svg {...base} {...p}><path d="M12 3.5 2.5 2
 export const IconTarget = (p: P) => (<svg {...base} {...p}><circle cx="12" cy="12" r="7" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></svg>);
 export const IconSearch = (p: P) => (<svg {...base} {...p}><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>);
 export const IconRefresh = (p: P) => (<svg {...base} {...p}><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>);
+export const IconBook = (p: P) => (<svg {...base} {...p}><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z" /><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" /><path d="M8.5 7.5h7M8.5 11h5" /></svg>);
 export const IconCalendar = (p: P) => (<svg {...base} {...p}><rect x="3.5" y="5" width="17" height="15" rx="1" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>);
 export const IconTurn = (p: P) => (<svg {...base} {...p}><path d="M4 8c3 0 4 8 8 8s5-8 8-8" /><path d="m17 6 3 2-2 3" /></svg>);
 export const IconWindArrow = ({ deg = 0, ...p }: P & { deg?: number }) => (

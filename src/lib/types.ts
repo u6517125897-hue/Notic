@@ -54,6 +54,8 @@ export interface CoastalLocation {
   source: 'auto' | ProviderId;
   /** Optional local calibration: shift predicted times by N minutes. */
   timeOffsetMin?: number;
+  /** Compass direction the beach faces, looking out to sea (degrees). Unset: estimated from the waves. */
+  facing?: number;
   addedAt: number;
 }
 

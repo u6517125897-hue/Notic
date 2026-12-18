@@ -6,6 +6,7 @@ import { fmtDay, fmtDuration, fmtTime, isSameDay, DAY } from '../lib/time';
 import { weatherLabel } from '../lib/providers/openmeteo-conditions';
 import { useStore } from '../state/store';
 import { IconAlert, IconWindArrow } from './Icons';
+import { Term } from './Glossary';
 
 export const OUTLOOK_DAYS = 15;
 
@@ -100,7 +101,7 @@ export function Outlook({ loc, series, conditions, now }: { loc: CoastalLocation
       <div className="section-head">
         <div>
           <h1 id="outlook-title" className="h-section">15-day outlook</h1>
-          <p>Each day’s best low-tide outing for your stay, with that day’s weather, wind and waves. Wind, gusts and waves are the strongest expected in daylight.</p>
+          <p>Each day’s best low-tide outing for your stay, with that day’s weather, wind and waves, <Term id="day-rating">rated</Term> Great to Poor. Wind, gusts and waves are the strongest expected in daylight.</p>
         </div>
         <div className="toolbar">
           <span className="label">Stay</span>
