@@ -12,6 +12,7 @@ import { conditionsAt, weatherLabel } from '../lib/providers/openmeteo-condition
 import { sunTimes } from '../lib/astro/astro';
 import { startOfDay } from '../lib/time';
 import { levelAt } from '../lib/tide/curve';
+import { OutlookTeaser } from '../components/Outlook';
 
 export function Overview({ loc }: { loc: CoastalLocation }) {
   const tides = useTides(loc);
@@ -158,6 +159,8 @@ export function Overview({ loc }: { loc: CoastalLocation }) {
           ))}
         </div>
       </section>
+
+      <OutlookTeaser loc={loc} series={s} conditions={cond} now={now} />
 
       <section aria-labelledby="cond-title" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div className="section-head">

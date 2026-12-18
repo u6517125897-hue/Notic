@@ -13,6 +13,7 @@ import { TideChart } from '../components/TideChart';
 import { ErrorBlock, LoadingBlock, SafetyNote } from '../components/DataNotice';
 import { IconAlert, IconBell, IconCalendar } from '../components/Icons';
 import { requestPermission } from '../lib/notify/scheduler';
+import { Outlook } from '../components/Outlook';
 
 type View = 'calendar' | 'list';
 
@@ -44,9 +45,11 @@ export function Planner({ loc }: { loc: CoastalLocation }) {
 
   return (
     <div className="page">
+      <Outlook loc={loc} series={s} conditions={cond} now={now} />
+
       <div className="section-head">
         <div>
-          <h1 className="h-section">Low tide planner</h1>
+          <h2 className="h-section">Low tide planner</h2>
           <p>When the sea goes out over the coming weeks, how low it gets, and how long it stays out. Ratings compare each low with every other low in the period.</p>
         </div>
         <div className="toolbar">

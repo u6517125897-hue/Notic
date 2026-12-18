@@ -13,6 +13,8 @@ It takes about 15 minutes. Everything happens on the phone.
    - [ ] The time in the top bar matches the beach's local time, not just your phone's.
    - [ ] Dragging a finger across the tide graph shows the level and time.
    - [ ] Tapping a search box does **not** zoom the page in.
+   - [ ] **Overview → Next 15 days** shows 15 bars with the best days marked by a gold dot. Tapping a bar opens that day's tide curve.
+   - [ ] **Planner → 15-day outlook**: each row shows the day's best low tide, the time to be out, weather, wind and waves. Tapping a row opens the details. After about 10 days, waves read "Waves: later" instead of a number.
 
 ## 2. Add it to the Home Screen
 
