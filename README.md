@@ -88,6 +88,12 @@ Forecasts are cached in IndexedDB (6 to 24 h depending on source), so recently v
 * Installed as an app on Chromium-based browsers, the service worker also delivers due reminders through Periodic Background Sync.
 * Everywhere else (and for guaranteed delivery), use **Add to calendar**. The `.ics` events carry alarms at the reminder time.
 
+## iPhone
+
+The app is set up to run as a Home Screen app on iPhone: PNG icons, full-screen launch, notch and home-bar safe areas, no zoom on input focus, offline start, and storage kept between launches. Before relying on it, go through [docs/iphone-test.md](docs/iphone-test.md) on the phone. **Settings → This device** shows what the phone supports.
+
+On iPhone, notifications work only from the Home Screen app (iOS 16.4+) and only while it is open. iOS allows background alerts for web apps only through a push server, which this app doesn't have. Calendar export (`.ics` with alarms) is the dependable way to be reminded.
+
 ## Development
 
 ```bash
@@ -97,6 +103,7 @@ npm test           # unit tests: time zones, harmonic analysis, extremes, rating
 npm run build      # production build in dist/
 NODE_USE_ENV_PROXY=1 npx vite-node scripts/validate-model.ts   # model vs NOAA comparison (needs network)
 node scripts/fetch-noaa-stations.mjs                           # refresh the NOAA station list
+node scripts/make-icons.cjs                                    # re-render PNG app icons from the SVGs (needs Playwright)
 ```
 
 `.github/workflows/pages.yml` deploys to GitHub Pages on pushes to `main` (enable Pages → "GitHub Actions" in the repository settings).

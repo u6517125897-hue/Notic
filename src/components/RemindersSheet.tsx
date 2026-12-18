@@ -5,6 +5,7 @@ import { notificationPermission, requestPermission, sendTest, registerBackground
 import { buildIcs, downloadFile } from '../lib/notify/ics';
 import { fmtDay, fmtTime, dayKey } from '../lib/time';
 import { Sheet } from './Sheet';
+import { isIOS, isStandalone } from '../lib/platform';
 
 export function RemindersSheet({ onClose, queue }: { onClose(): void; queue: ScheduledNotification[] }) {
   const { reminders, locations, activeId } = useStore();
@@ -13,6 +14,8 @@ export function RemindersSheet({ onClose, queue }: { onClose(): void; queue: Sch
   const removeReminder = useStore((s) => s.removeReminder);
   const timeFormat = useStore((s) => s.settings.timeFormat);
   const [perm, setPerm] = useState<PermissionState>(notificationPermission());
+  const ios = isIOS();
+  const standalone = isStandalone();
   const [bg, setBg] = useState<boolean>();
   const [kind, setKind] = useState<ReminderKind>('before-low');
   const [locId, setLocId] = useState(activeId ?? locations[0]?.id ?? '');
@@ -38,12 +41,24 @@ export function RemindersSheet({ onClose, queue }: { onClose(): void; queue: Sch
   return (
     <Sheet title="Tide reminders" onClose={onClose}>
       <div className={`notice ${perm === 'granted' ? 'info' : ''}`}>
-        {perm === 'unsupported' && <p>This browser cannot show notifications. Use “Add to calendar”: your calendar app will alert you instead.</p>}
-        {perm === 'denied' && <p>Notifications are blocked for this site. Allow them in your browser settings, or use “Add to calendar”.</p>}
-        {perm === 'default' && <p>Allow notifications to be alerted before low tides. <button className="btn" style={{ marginLeft: 6 }} onClick={enable}>Allow notifications</button></p>}
+        {ios && !standalone && (
+          <p>
+            On iPhone, notifications only work once the app is on your Home Screen: tap the Share button in Safari, choose “Add to Home Screen”, then open Tides from the Home Screen and come back here. Until then, use “Add to calendar”.
+          </p>
+        )}
+        {perm === 'unsupported' && !(ios && !standalone) && <p>This browser cannot show notifications. Use “Add to calendar”: your calendar app will alert you instead.</p>}
+        {perm === 'denied' && !(ios && !standalone) && <p>Notifications are blocked for this app. {ios ? 'Allow them in the iPhone Settings app, under Notifications → Tides,' : 'Allow them in your browser settings,'} or use “Add to calendar”.</p>}
+        {perm === 'default' && !(ios && !standalone) && <p>Allow notifications to be alerted before low tides. <button className="btn" style={{ marginLeft: 6 }} onClick={enable}>Allow notifications</button></p>}
         {perm === 'granted' && (
           <>
-            <p>Notifications are on. {bg ? 'Installed on this device, alerts also arrive in the background.' : 'Alerts arrive while the app is open or in a background tab. For alerts when it is closed, install the app or use “Add to calendar”.'}</p>
+            <p>
+              Notifications are on.{' '}
+              {bg
+                ? 'Installed on this device, alerts also arrive in the background.'
+                : ios
+                  ? 'On iPhone, alerts fire only while the app is open. For alerts when it is closed, use “Add to calendar” on a reminder: your Calendar app will remind you.'
+                  : 'Alerts arrive while the app is open or in a background tab. For alerts when it is closed, install the app or use “Add to calendar”.'}
+            </p>
             <p><button className="btn btn-quiet" style={{ paddingLeft: 0 }} onClick={() => sendTest()}>Send a test notification</button></p>
           </>
         )}

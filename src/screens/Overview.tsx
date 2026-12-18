@@ -46,6 +46,11 @@ export function Overview({ loc }: { loc: CoastalLocation }) {
 
   return (
     <div className="page">
+      {Date.now() - s.fetchedAt > 12 * HOUR && (
+        <div className="notice info" role="status">
+          <p>Showing the forecast saved {fmtDay(s.fetchedAt, tz)} at {t(s.fetchedAt)}: {navigator.onLine ? 'the tide service could not be reached just now.' : 'you are offline.'} Tide predictions stay valid; weather may be out of date.</p>
+        </div>
+      )}
       <section className="hero" aria-labelledby="next-low-title">
         <div className="hero-main">
           <h1 id="next-low-title" className="hero-kicker">Next low tide · {next ? dayWord(next.t) : '—'}</h1>
