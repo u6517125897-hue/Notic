@@ -8,9 +8,10 @@ import { Planner } from './screens/Planner';
 import { Marine } from './screens/Marine';
 import { Locations } from './screens/Locations';
 import { Welcome } from './screens/Welcome';
-import { BrandMark, IconBell, IconLocations, IconMarine, IconOverview, IconPlanner, IconSettings, IconTides } from './components/Icons';
+import { BrandMark, IconBell, IconBook, IconLocations, IconMarine, IconOverview, IconPlanner, IconSettings, IconTides } from './components/Icons';
 import { SettingsSheet } from './components/SettingsSheet';
 import { RemindersSheet } from './components/RemindersSheet';
+import { GlossarySheet } from './components/Glossary';
 import { fmtTime, fmtTzName } from './lib/time';
 
 const NAV: { id: Tab; label: string; Icon: typeof IconOverview }[] = [
@@ -30,6 +31,7 @@ export function App() {
   const now = useNow(30_000);
   const queue = useReminderEngine();
   const [sheet, setSheet] = useState<'settings' | 'reminders'>();
+  const openGlossary = useStore((s) => s.openGlossary);
 
   const screen = (() => {
     if (tab === 'locations') return <Locations />;
@@ -63,6 +65,7 @@ export function App() {
             </span>
           </button>
           <span className="spacer" />
+          <button className="icon-btn" aria-label="Glossary: sea and tide terms" onClick={() => openGlossary()}><IconBook /></button>
           <button className="icon-btn" aria-label="Tide reminders" onClick={() => setSheet('reminders')}>
             <IconBell />
             {reminders.some((r) => r.enabled) && <span className="dot" />}
@@ -73,6 +76,7 @@ export function App() {
       </div>
       {sheet === 'settings' && <SettingsSheet onClose={() => setSheet(undefined)} />}
       {sheet === 'reminders' && <RemindersSheet onClose={() => setSheet(undefined)} queue={queue} />}
+      <GlossarySheet />
     </div>
   );
 }

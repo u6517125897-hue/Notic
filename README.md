@@ -12,8 +12,8 @@ It is an installable web app (PWA). It has no ads and no tracking, and it uses o
 |---|---|
 | **Overview** | Next low tide (time, height, countdown), current predicted level and direction, rate of change, previous and next high tide, when the tide turns, and observed water level where a sensor exists. The 30-hour tide graph sits below. |
 | **Tides** | Interactive tide graph for any forecast day (tap, drag or use the arrow keys to read any time). Shows the day's high and low waters with durations, the upcoming tidal events, and sun and moon. Overlays for observed level (NOAA) and modelled sea level including weather (Open-Meteo). |
-| **Planner** | **Low tide planner**: calendar or list over 7, 14 or 30 days, ratings, previous and next high, falling and rising durations, and how long the water stays low. You can compare up to four dates side by side. **Best coastal windows**: pick 1 to 4 hours on the shore and it finds the arrival time that keeps the water lowest for your whole stay, with weather, wind and waves for that window, hazards, reminders and calendar export. |
-| **Marine** | Hourly wind (speed, gusts, direction), waves and swell, weather (temperature, rain, cloud, pressure), sunrise and sunset, moonrise and moonset, moon phase, and solunar major and minor periods. |
+| **Planner** | **15-day outlook**: one bar and one row per day, rated Great, Good, Fair or Poor from that day's best low-tide outing (tide height, how long the water stays low, daylight) and its weather, wind and waves. The three best days are marked. Each day says what its rating is based on, because waves are forecast about 10 days ahead and weather 16. The Overview shows the same 15 bars. **Low tide planner**: calendar or list over 7, 14 or 30 days, ratings, previous and next high, falling and rising durations, and how long the water stays low. You can compare up to four dates side by side. **Best coastal windows**: pick 1 to 4 hours on the shore and it finds the arrival time that keeps the water lowest for your whole stay, with weather, wind and waves for that window, hazards, reminders and calendar export. |
+| **Marine** | Four views. **Forecast**: hourly wind (speed, gusts, direction), waves and swell, weather, sun and moon times, moon phase and solunar periods. **Charts**: 3, 7, 16 or 35 days of daily tidal range (spring and neap, with moon phases), the lowest tide each day, the weather's effect on sea level (measured or modelled minus predicted), wind and gusts, waves and swell, swell period, air and sea temperature, rain and pressure. Every chart has a crosshair tooltip, keyboard reading and a table view. **Surf**: an hourly 0–10 rating for beginner, intermediate or advanced from wave size, swell period and wind relative to the way the beach faces (estimated from the waves, or set by you), with the best session each day. **Fishing**: an hourly 0–10 rating from solunar periods, dawn and dusk, tidal flow, the early flood, new and full moon and the barometer, minus gusts, big waves and storms, with the best one or two windows each day. |
 | **Locations** | Search (places plus about 3,500 NOAA stations), current location, map with stations, picking any sea point, favourites, recents, side-by-side comparison of beaches (each in its own timezone), and per-location source choice and time calibration. |
 
 Reminders (bell icon) cover: before each low tide, low tide tomorrow (evening summary), exceptionally low tides, and a selected date. They are delivered as notifications. You can also export them as an `.ics` calendar file with alarms, which works on every phone even when the app is closed.
@@ -66,7 +66,9 @@ src/
   lib/
     providers/   one module per source + registry (choice, caching, calibration)
     tide/        harmonic analysis, curve utilities, tide state, low-tide cycles
-    planner/     best-window search, hazard rules
+    planner/     best-window search, hazard rules, 15-day outlook
+    activities/  surf and fishing ratings, beach orientation, tide stage
+    glossary.ts  glossary entries and search
     astro/       sun & moon ephemerides (SunCalc algorithms), solunar periods
     notify/      reminder scheduling, ICS export, notification delivery
     time.ts      timezone-aware formatting and day arithmetic
@@ -88,6 +90,16 @@ Forecasts are cached in IndexedDB (6 to 24 h depending on source), so recently v
 * Installed as an app on Chromium-based browsers, the service worker also delivers due reminders through Periodic Background Sync.
 * Everywhere else (and for guaranteed delivery), use **Add to calendar**. The `.ics` events carry alarms at the reminder time.
 
+## Glossary
+
+The book icon in the top bar opens a searchable glossary of 50+ terms: tides (spring and neap, datum, LAT, surge), waves and surf (swell, period, offshore wind), wind and weather, sun and moon, fishing, safety (rip currents, getting cut off) and the app's own ratings. Words with a dotted underline anywhere in the app open their entry.
+
+## iPhone
+
+The app is set up to run as a Home Screen app on iPhone: PNG icons, full-screen launch, notch and home-bar safe areas, no zoom on input focus, offline start, and storage kept between launches. Before relying on it, go through [docs/iphone-test.md](docs/iphone-test.md) on the phone. **Settings → This device** shows what the phone supports.
+
+On iPhone, notifications work only from the Home Screen app (iOS 16.4+) and only while it is open. iOS allows background alerts for web apps only through a push server, which this app doesn't have. Calendar export (`.ics` with alarms) is the dependable way to be reminded.
+
 ## Development
 
 ```bash
@@ -97,6 +109,7 @@ npm test           # unit tests: time zones, harmonic analysis, extremes, rating
 npm run build      # production build in dist/
 NODE_USE_ENV_PROXY=1 npx vite-node scripts/validate-model.ts   # model vs NOAA comparison (needs network)
 node scripts/fetch-noaa-stations.mjs                           # refresh the NOAA station list
+node scripts/make-icons.cjs                                    # re-render PNG app icons from the SVGs (needs Playwright)
 ```
 
 `.github/workflows/pages.yml` deploys to GitHub Pages on pushes to `main` (enable Pages → "GitHub Actions" in the repository settings).

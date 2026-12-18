@@ -12,6 +12,9 @@ import { conditionsAt, weatherLabel } from '../lib/providers/openmeteo-condition
 import { sunTimes } from '../lib/astro/astro';
 import { startOfDay } from '../lib/time';
 import { levelAt } from '../lib/tide/curve';
+import { OutlookTeaser } from '../components/Outlook';
+import { CoastToday } from './MarineActivities';
+import { Term } from '../components/Glossary';
 
 export function Overview({ loc }: { loc: CoastalLocation }) {
   const tides = useTides(loc);
@@ -46,6 +49,11 @@ export function Overview({ loc }: { loc: CoastalLocation }) {
 
   return (
     <div className="page">
+      {Date.now() - s.fetchedAt > 12 * HOUR && (
+        <div className="notice info" role="status">
+          <p>Showing the forecast saved {fmtDay(s.fetchedAt, tz)} at {t(s.fetchedAt)}: {navigator.onLine ? 'the tide service could not be reached just now.' : 'you are offline.'} Tide predictions stay valid; weather may be out of date.</p>
+        </div>
+      )}
       <section className="hero" aria-labelledby="next-low-title">
         <div className="hero-main">
           <h1 id="next-low-title" className="hero-kicker">Next low tide · {next ? dayWord(next.t) : '—'}</h1>
@@ -55,7 +63,7 @@ export function Overview({ loc }: { loc: CoastalLocation }) {
                 {hh}:{mm}
                 {ampm && <span className="ampm">{ampm}</span>}
               </div>
-              <div className="hero-height num">{fmtHeight(next.h, units)} <span className="dim small" style={{ color: 'var(--silver-dim)' }}>above {s.datumShort}</span></div>
+              <div className="hero-height num">{fmtHeight(next.h, units)} <span className="dim small" style={{ color: 'var(--silver-dim)' }}>above <Term id={s.datumShort.includes('LAT') ? 'lat' : s.datumShort === 'MLLW' ? 'mllw' : 'datum'}>{s.datumShort}</Term></span></div>
               <div className="hero-count">
                 <span className="big num">{fmtDuration(next.t - now)}</span>
                 <span className="hero-day">until low water</span>
@@ -71,7 +79,7 @@ export function Overview({ loc }: { loc: CoastalLocation }) {
               {nextCycle && (
                 <div style={{ marginTop: 10, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
                   <span className={`badge rate-${nextCycle.rating}`}>{nextCycle.rating} low</span>
-                  <span className="small dim">compared with the next {Math.round((s.end - now) / (24 * HOUR))} days</span>
+                  <span className="small dim"><Term id="rating-low">compared with</Term> the next {Math.round((s.end - now) / (24 * HOUR))} days</span>
                 </div>
               )}
             </>
@@ -153,6 +161,10 @@ export function Overview({ loc }: { loc: CoastalLocation }) {
           ))}
         </div>
       </section>
+
+      <OutlookTeaser loc={loc} series={s} conditions={cond} now={now} />
+
+      <CoastToday loc={loc} series={s} cond={cond} now={now} />
 
       <section aria-labelledby="cond-title" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div className="section-head">

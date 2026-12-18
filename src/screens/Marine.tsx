@@ -1,7 +1,10 @@
 import { useState } from 'react';
-import type { CoastalLocation, HourlyConditions } from '../lib/types';
-import { useConditions, useNow } from '../state/hooks';
-import { useStore } from '../state/store';
+import type { Conditions, CoastalLocation, HourlyConditions } from '../lib/types';
+import { useConditions, useNow, useTides, type Async } from '../state/hooks';
+import { useStore, type MarineView } from '../state/store';
+import { MarineCharts } from './MarineCharts';
+import { MarineFishing, MarineSurf } from './MarineActivities';
+import { Term } from '../components/Glossary';
 import { addDays, dayKey, dayKeyToStart, fmtDay, fmtDuration, fmtTime, startOfDay, HOUR } from '../lib/time';
 import { beaufort, compass, fmtHeight, fmtTemp } from '../lib/format';
 import { weatherLabel } from '../lib/providers/openmeteo-conditions';
@@ -45,14 +48,53 @@ function Bar({ v, max, color = 'var(--turquoise)' }: { v?: number; max: number; 
   return <div style={{ height: 46, display: 'flex', alignItems: 'flex-end' }} aria-hidden="true"><div className="bar-col" style={{ height: hgt, background: color }} /></div>;
 }
 
+const VIEWS: { id: MarineView; label: string }[] = [
+  { id: 'forecast', label: 'Forecast' },
+  { id: 'charts', label: 'Charts' },
+  { id: 'surf', label: 'Surf' },
+  { id: 'fishing', label: 'Fishing' },
+];
+
+const INTRO: Record<MarineView, string> = {
+  forecast: 'Hourly wind, waves and weather from Open-Meteo forecast models, plus sun, moon and solunar periods computed for this coast.',
+  charts: 'Trends for tides, wind, waves and weather side by side, to compare days and spot what is coming.',
+  surf: 'When the waves suit your level, rated hour by hour from wave size, swell period and wind direction.',
+  fishing: 'The best times to fish each day, from tides, light, the moon and the weather.',
+};
+
 export function Marine({ loc }: { loc: CoastalLocation }) {
   const cond = useConditions(loc);
+  const tides = useTides(loc);
   const now = useNow(60_000);
+  const view = useStore((s) => s.marineView);
+  const setView = useStore((s) => s.setMarineView);
+  return (
+    <div className="page">
+      <div className="section-head">
+        <div>
+          <h1 className="h-section">Marine</h1>
+          <p>{INTRO[view]}</p>
+        </div>
+      </div>
+      <div className="seg seg-views" role="tablist" aria-label="Marine views">
+        {VIEWS.map((v) => (
+          <button key={v.id} role="tab" aria-selected={view === v.id} aria-pressed={view === v.id} onClick={() => setView(v.id)}>{v.label}</button>
+        ))}
+      </div>
+      {view === 'forecast' && <MarineForecast loc={loc} cond={cond} now={now} />}
+      {view === 'charts' && <MarineCharts loc={loc} series={tides.data} cond={cond} now={now} />}
+      {view === 'surf' && <MarineSurf loc={loc} series={tides.data} cond={cond} now={now} />}
+      {view === 'fishing' && <MarineFishing loc={loc} series={tides.data} cond={cond} now={now} />}
+    </div>
+  );
+}
+
+function MarineForecast({ loc, cond, now }: { loc: CoastalLocation; cond: Async<Conditions>; now: number }) {
   const { units, timeFormat } = useStore((s) => s.settings);
   const tz = loc.timezone;
   const [day, setDay] = useState(() => dayKey(Date.now(), tz));
-  if (cond.error) return <div className="page"><ErrorBlock message={cond.error} onRetry={cond.refresh} /></div>;
-  if (!cond.data) return <div className="page"><LoadingBlock height={60} /><LoadingBlock height={300} /></div>;
+  if (cond.error) return <ErrorBlock message={cond.error} onRetry={cond.refresh} />;
+  if (!cond.data) return <><LoadingBlock height={60} /><LoadingBlock height={300} /></>;
   const c = cond.data;
   const days: string[] = [];
   for (let d = startOfDay(now, tz); d <= Math.max(c.weatherEnd, c.marineEnd); d = addDays(d, 1, tz)) days.push(dayKey(d, tz));
@@ -72,13 +114,7 @@ export function Marine({ loc }: { loc: CoastalLocation }) {
   const marineDay = hours.some((h) => h.waveHeight !== undefined);
 
   return (
-    <div className="page">
-      <div className="section-head">
-        <div>
-          <h1 className="h-section">Marine conditions</h1>
-          <p>Hourly wind, waves and weather from Open-Meteo forecast models, plus sun, moon and solunar periods computed for this coast.</p>
-        </div>
-      </div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       {c.weatherError && <div className="notice error"><p>Weather and wind are unavailable right now ({c.weatherError}). Waves are shown from the marine model.</p></div>}
       <div className="daystrip" role="group" aria-label="Forecast day">
         {days.map((k) => {
@@ -154,7 +190,7 @@ export function Marine({ loc }: { loc: CoastalLocation }) {
           <div style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
             <MoonDisc phase={illum.phase} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <span className="label">Moon phase</span>
+              <span className="label"><Term id="moon-phase">Moon phase</Term></span>
               <span style={{ fontSize: 18 }}>{moonPhaseName(illum.phase)}</span>
               <span className="small dim">{Math.round(illum.fraction * 100)}% illuminated</span>
             </div>
@@ -164,7 +200,7 @@ export function Marine({ loc }: { loc: CoastalLocation }) {
 
       <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }} aria-labelledby="sol-h">
         <div className="section-head">
-          <h2 id="sol-h" className="h-sub">Solunar periods</h2>
+          <h2 id="sol-h" className="h-sub"><Term id="solunar">Solunar periods</Term></h2>
           <span className="badge">Activity index: {sol.ratingLabel}</span>
         </div>
         <div className="solunar-bar" aria-hidden="true">

@@ -7,6 +7,9 @@ import type { Reminder } from '../lib/notify/reminders';
 import type { ApiKeys } from '../lib/providers/registry';
 
 export type Tab = 'overview' | 'tides' | 'planner' | 'marine' | 'locations';
+export type MarineView = 'forecast' | 'charts' | 'surf' | 'fishing';
+import type { SurfLevel } from '../lib/activities/surf';
+export type { SurfLevel };
 
 interface Settings {
   units: Units;
@@ -15,6 +18,8 @@ interface Settings {
   plannerDuration: number;
   plannerHorizon: 7 | 14 | 30;
   daylightOnly: boolean;
+  surfLevel: SurfLevel;
+  chartDays: 3 | 7 | 16 | 35;
 }
 
 interface State {
@@ -28,7 +33,14 @@ interface State {
   settings: Settings;
   /** Selected day on the Tides screen (YYYY-MM-DD, location timezone). */
   tidesDay?: string;
+  /** Sub-view of the Marine tab (not persisted). */
+  marineView: MarineView;
+  /** Glossary sheet: undefined = closed, '' = open at the top, otherwise a term id. */
+  glossary?: string;
   setTab(tab: Tab): void;
+  setMarineView(v: MarineView): void;
+  openGlossary(term?: string): void;
+  closeGlossary(): void;
   addLocation(loc: CoastalLocation, activate?: boolean): void;
   updateLocation(id: string, patch: Partial<CoastalLocation>): void;
   removeLocation(id: string): void;
@@ -51,8 +63,12 @@ export const useStore = create<State>()(
       recents: [],
       compare: [],
       reminders: [],
-      settings: { units: 'metric', timeFormat: '24h', keys: {}, plannerDuration: 2, plannerHorizon: 30, daylightOnly: true },
+      settings: { units: 'metric', timeFormat: '24h', keys: {}, plannerDuration: 2, plannerHorizon: 30, daylightOnly: true, surfLevel: 'intermediate', chartDays: 7 },
+      marineView: 'forecast',
       setTab: (tab) => set({ tab }),
+      setMarineView: (marineView) => set({ marineView }),
+      openGlossary: (term) => set({ glossary: term ?? '' }),
+      closeGlossary: () => set({ glossary: undefined }),
       addLocation: (loc, activate = true) =>
         set((s) => {
           const exists = s.locations.find((l) => l.id === loc.id);
@@ -87,6 +103,10 @@ export const useStore = create<State>()(
     {
       name: 'luxury-marine',
       version: 1,
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<State>;
+        return { ...current, ...p, settings: { ...current.settings, ...(p.settings ?? {}) } };
+      },
       partialize: (s) => ({
         locations: s.locations,
         activeId: s.activeId,

@@ -1,8 +1,21 @@
 // Luxury Marine service worker: offline shell + background delivery of tide reminders.
-const SHELL = 'lm-shell-v1';
+const SHELL = 'lm-shell-v2';
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icon.svg', './data/noaa-stations.json'])).catch(() => undefined));
+  e.waitUntil(
+    (async () => {
+      const cache = await caches.open(SHELL);
+      await cache.addAll(['./', './index.html', './manifest.webmanifest', './icon.svg', './apple-touch-icon.png', './icon-192.png', './data/noaa-stations.json']).catch(() => undefined);
+      // Also cache the hashed scripts, styles and fonts the page needs, so it opens offline on the next launch.
+      try {
+        const html = await (await fetch('./index.html', { cache: 'no-cache' })).text();
+        const assets = [...html.matchAll(/(?:src|href)="(\.?\/?assets\/[^"]+)"/g)].map((m) => m[1]);
+        await cache.addAll(assets);
+      } catch {
+        /* offline during install: assets are cached as they load instead */
+      }
+    })(),
+  );
   self.skipWaiting();
 });
 
@@ -74,7 +87,7 @@ async function deliverDue() {
   const now = Date.now();
   const due = queue.filter((n) => n.fireAt <= now && n.fireAt > now - 30 * 60000 && !delivered.has(n.id));
   for (const n of due) {
-    await self.registration.showNotification(n.title, { body: n.body, tag: n.id, icon: './icon.svg', badge: './icon.svg', data: { locationId: n.locationId } });
+    await self.registration.showNotification(n.title, { body: n.body, tag: n.id, icon: './icon-192.png', badge: './icon-192.png', data: { locationId: n.locationId } });
     delivered.add(n.id);
   }
   if (due.length) await idbSet('notifications:delivered', [...delivered].slice(-500));

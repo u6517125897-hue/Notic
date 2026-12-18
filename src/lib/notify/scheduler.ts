@@ -17,7 +17,7 @@ export async function requestPermission(): Promise<PermissionState> {
 
 async function show(n: ScheduledNotification) {
   const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : undefined;
-  const opts: NotificationOptions = { body: n.body, tag: n.id, icon: './icon.svg', badge: './icon.svg', data: { locationId: n.locationId } };
+  const opts: NotificationOptions = { body: n.body, tag: n.id, icon: './icon-192.png', badge: './icon-192.png', data: { locationId: n.locationId } };
   if (reg) await reg.showNotification(n.title, opts);
   else new Notification(n.title, opts);
 }

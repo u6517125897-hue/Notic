@@ -37,6 +37,13 @@ export async function cached<T>(key: string, ttlMs: number, loader: () => Promis
       }
       return value;
     })
+    .catch(async (err) => {
+      // Offline or provider down: fall back to the last saved copy, however old.
+      // It keeps its original timestamp, so the next visit tries the network again.
+      const last = await stale<T>(key);
+      if (last) return last.value;
+      throw err;
+    })
     .finally(() => inflight.delete(key));
   inflight.set(key, p);
   return p;

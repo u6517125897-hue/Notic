@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useStore } from '../state/store';
 import { PROVIDERS } from '../lib/providers/registry';
 import { Sheet } from './Sheet';
+import { DeviceCheck } from './DeviceCheck';
 
 export function SettingsSheet({ onClose }: { onClose(): void }) {
   const settings = useStore((s) => s.settings);
@@ -59,6 +60,7 @@ export function SettingsSheet({ onClose }: { onClose(): void }) {
           </table>
         </div>
       </div>
+      <DeviceCheck />
       <p className="small dim" style={{ margin: 0 }}>No ads, no tracking. Your locations and reminders are stored only in this browser.</p>
     </Sheet>
   );
