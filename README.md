@@ -6,19 +6,41 @@ A tide forecasting and coastal planning app built around one question:
 
 It is an installable web app (PWA). It has no ads and no tracking, and it uses only real forecast data.
 
+For a one-page overview of the project, its status and what is left to do, see **[PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)**.
+
+## Status
+
+| | |
+|---|---|
+| Code | Merged to `main` (PR #1 first release, PR #2 iPhone readiness, 15-day outlook, charts, surf, fishing, glossary) |
+| Checks | Type check clean, 35 unit tests passing, production build passing (locally and in GitHub Actions) |
+| Hosting | **Not live yet.** The deploy job fails with "Ensure GitHub Pages has been enabled". See [Deployment](#deployment) |
+| iPhone | Ready to test with [docs/iphone-test.md](docs/iphone-test.md) once hosted |
+
 ## What it does
 
 | Screen | Purpose |
 |---|---|
-| **Overview** | Next low tide (time, height, countdown), current predicted level and direction, rate of change, previous and next high tide, when the tide turns, and observed water level where a sensor exists. The 30-hour tide graph sits below. |
+| **Overview** | Next low tide (time, height, countdown), current predicted level and direction, rate of change, previous and next high tide, when the tide turns, and observed water level where a sensor exists. Below: the 30-hour tide graph, the coming low tides, the next 15 days as rated bars, today's best surf session and fishing time, and conditions now. |
 | **Tides** | Interactive tide graph for any forecast day (tap, drag or use the arrow keys to read any time). Shows the day's high and low waters with durations, the upcoming tidal events, and sun and moon. Overlays for observed level (NOAA) and modelled sea level including weather (Open-Meteo). |
 | **Planner** | **15-day outlook**: one bar and one row per day, rated Great, Good, Fair or Poor from that day's best low-tide outing (tide height, how long the water stays low, daylight) and its weather, wind and waves. The three best days are marked. Each day says what its rating is based on, because waves are forecast about 10 days ahead and weather 16. The Overview shows the same 15 bars. **Low tide planner**: calendar or list over 7, 14 or 30 days, ratings, previous and next high, falling and rising durations, and how long the water stays low. You can compare up to four dates side by side. **Best coastal windows**: pick 1 to 4 hours on the shore and it finds the arrival time that keeps the water lowest for your whole stay, with weather, wind and waves for that window, hazards, reminders and calendar export. |
 | **Marine** | Four views. **Forecast**: hourly wind (speed, gusts, direction), waves and swell, weather, sun and moon times, moon phase and solunar periods. **Charts**: 3, 7, 16 or 35 days of daily tidal range (spring and neap, with moon phases), the lowest tide each day, the weather's effect on sea level (measured or modelled minus predicted), wind and gusts, waves and swell, swell period, air and sea temperature, rain and pressure. Every chart has a crosshair tooltip, keyboard reading and a table view. **Surf**: an hourly 0–10 rating for beginner, intermediate or advanced from wave size, swell period and wind relative to the way the beach faces (estimated from the waves, or set by you), with the best session each day. **Fishing**: an hourly 0–10 rating from solunar periods, dawn and dusk, tidal flow, the early flood, new and full moon and the barometer, minus gusts, big waves and storms, with the best one or two windows each day. |
-| **Locations** | Search (places plus about 3,500 NOAA stations), current location, map with stations, picking any sea point, favourites, recents, side-by-side comparison of beaches (each in its own timezone), and per-location source choice and time calibration. |
+| **Locations** | Search (places plus 3,502 NOAA stations), current location, map with stations, picking any sea point, favourites, recents, side-by-side comparison of beaches (each in its own timezone), and per-location source choice and time calibration. |
 
 Reminders (bell icon) cover: before each low tide, low tide tomorrow (evening summary), exceptionally low tides, and a selected date. They are delivered as notifications. You can also export them as an `.ics` calendar file with alarms, which works on every phone even when the app is closed.
 
-All times are shown in the selected location's IANA timezone.
+All times are shown in the selected location's IANA timezone. The welcome screen suggests Agadir first, then Biarritz, Essaouira, San Francisco and Cape Cod.
+
+## Ratings and their limits
+
+Every rating in the app compares and describes; none of them says a place is safe.
+
+| Rating | Scale | Built from | Limits |
+|---|---|---|---|
+| Low tide | Exceptional → Limited | How low each low tide is compared with all lows in the forecast period | Relative to the period, not to an absolute depth |
+| Outlook day | Great / Good / Fair / Poor | The day's best outing for your stay: low tide height, how long the water stays low, daylight, weather, wind and waves | Days beyond the wave (≈10 d) or weather (16 d) forecast say what they are rated on |
+| Surf | 0–10, Very good → Poor, Flat, Too big | Wave size for your level (0–4), swell period (0–3), wind relative to the beach facing (−3 to +3); dark hours score 0 | The wave model forecasts open water a few km out; sheltered bays, sandbanks and reefs change the real surf. Set **Beach faces** per beach |
+| Fishing | 0–10, Excellent → Poor | Solunar periods, dawn and dusk, tidal flow, early flood, new and full moon, pressure trend; minus gusts, big waves, storms | Traditional anglers' rules, not a measurement of fish |
 
 ## Data sources and how they were chosen
 
@@ -64,21 +86,28 @@ When data is unavailable (outside the forecast horizon, no model cell, API down)
 ```
 src/
   lib/
-    providers/   one module per source + registry (choice, caching, calibration)
-    tide/        harmonic analysis, curve utilities, tide state, low-tide cycles
-    planner/     best-window search, hazard rules, 15-day outlook
-    activities/  surf and fishing ratings, beach orientation, tide stage
-    glossary.ts  glossary entries and search
-    astro/       sun & moon ephemerides (SunCalc algorithms), solunar periods
-    notify/      reminder scheduling, ICS export, notification delivery
-    time.ts      timezone-aware formatting and day arithmetic
-  components/    TideChart (signature graph), gauge, sheets
-  screens/       Overview, Tides, Planner, Marine, Locations, Welcome
-  state/         zustand store (persisted), data hooks, reminder engine
+    providers/    one module per source + registry (choice, caching, calibration)
+    tide/         harmonic analysis, curve utilities, tide state, low-tide cycles
+    planner/      best-window search, hazard rules, 15-day outlook
+    activities/   surf and fishing ratings, beach orientation, tide stage
+    astro/        sun & moon ephemerides (SunCalc algorithms), solunar periods
+    notify/       reminder scheduling, ICS export, notification delivery
+    glossary.ts   glossary entries and search
+    platform.ts   iPhone / Home Screen detection, persistent storage
+    time.ts       timezone-aware formatting and day arithmetic
+  components/     TideChart (signature graph), TimeChart (analysis charts),
+                  Outlook, Glossary, DeviceCheck, gauge, sheets
+  screens/        Overview, Tides, Planner, Marine (+ MarineCharts,
+                  MarineActivities for surf and fishing), Locations, Welcome
+  state/          zustand store (persisted), data hooks, reminder engine
 public/
-  sw.js          offline shell + background reminder delivery (periodic sync)
+  sw.js           offline shell + asset precache + background reminder delivery
   data/noaa-stations.json   generated by scripts/fetch-noaa-stations.mjs
+docs/
+  iphone-test.md  step-by-step test on a real iPhone
 ```
+
+Chart colours (turquoise `#26A6A2`, amber `#C89134`, violet `#8B7FD9`) are darker steps of the brand hues, chosen because they pass colour-blind separation and 3:1 contrast checks on the dark surface; the lighter brand colours do not.
 
 To add a tide source, write a function returning a `TideSeries` (curve, extremes, datum, coverage, confidence notes, attribution) and register it in `lib/providers/registry.ts`.
 
@@ -105,14 +134,27 @@ On iPhone, notifications work only from the Home Screen app (iOS 16.4+) and only
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # unit tests: time zones, harmonic analysis, extremes, ratings, windows, astronomy, reminders
+npm test           # 35 unit tests: time zones, harmonic analysis, extremes, ratings, windows, astronomy,
+                   # reminders, offline cache, 15-day outlook, surf, fishing, shore geometry, glossary
+npm run typecheck  # TypeScript, strict
 npm run build      # production build in dist/
 NODE_USE_ENV_PROXY=1 npx vite-node scripts/validate-model.ts   # model vs NOAA comparison (needs network)
 node scripts/fetch-noaa-stations.mjs                           # refresh the NOAA station list
 node scripts/make-icons.cjs                                    # re-render PNG app icons from the SVGs (needs Playwright)
 ```
 
-`.github/workflows/pages.yml` deploys to GitHub Pages on pushes to `main` (enable Pages → "GitHub Actions" in the repository settings).
+## Deployment
+
+`.github/workflows/pages.yml` runs on every push to `main`: it installs, runs the tests, builds, and publishes `dist/` to GitHub Pages at **https://u6517125897-hue.github.io/Notic/**.
+
+The build job passes; the deploy job fails until Pages is switched on:
+
+1. Repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Re-run the latest "Deploy to GitHub Pages" run (Actions tab), or push to `main`.
+
+The repository is private. GitHub Pages for private repositories needs a paid plan (Pro, Team or Enterprise). Alternatives: make the repository public, or host `dist/` on Netlify, Vercel or Cloudflare Pages (build command `npm run build`, output folder `dist`). The app uses relative paths, so it works at a domain root or under a sub-path.
+
+Open-Meteo is free for non-commercial use only. A paid or public release needs an Open-Meteo commercial plan, or another weather and marine provider.
 
 ## Attribution
 
