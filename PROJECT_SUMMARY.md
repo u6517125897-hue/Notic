@@ -1,10 +1,10 @@
 # Luxury Marine: project summary
 
-*Status as of 18 December 2026, after pull request #2 was merged.*
+*Status as of 18 December 2026: pull request #2 merged; Android and iOS apps added on branch `claude/quirky-gates-4q3syj`.*
 
 ## In one paragraph
 
-Luxury Marine is an ad-free tide and coastal planning app that answers one question: **when is the next low tide, how long does the water stay low, and when does it come back?** Around that it plans the best days and hours to be on the shore, and forecasts surf and fishing conditions. It shows wind, waves and weather, charts the trends, and explains sea terms in a built-in glossary. It is a web app that installs on an iPhone or Android Home Screen and works offline. It uses only real forecast data: it labels its confidence, and it never fills gaps with invented values.
+Luxury Marine is an ad-free tide and coastal planning app that answers one question: **when is the next low tide, how long does the water stay low, and when does it come back?** Around that it plans the best days and hours to be on the shore, and forecasts surf and fishing conditions. It shows wind, waves and weather, charts the trends, and explains sea terms in a built-in glossary. It is a web app that installs on an iPhone or Android Home Screen and works offline, and the same code is packaged as Android and iOS apps. It uses only real forecast data: it labels its confidence, and it never fills gaps with invented values.
 
 ## Where things stand
 
@@ -12,9 +12,10 @@ Luxury Marine is an ad-free tide and coastal planning app that answers one quest
 |---|---|
 | Features | Complete for a first test release (see below) |
 | Code | On `main`: PR #1 first release, PR #2 iPhone readiness, outlook, charts, surf, fishing, glossary |
-| Quality | Strict TypeScript, clean; 35 unit tests passing; production build passing locally and in GitHub Actions |
+| Quality | Strict TypeScript, clean; 37 unit tests passing; production build passing locally and in GitHub Actions |
 | Hosting | **Not live.** The deploy step fails because GitHub Pages is not enabled on the repository |
-| iPhone | Prepared and tested on an emulated iPhone 13; not yet tested on a real phone |
+| iPhone (web) | Prepared and tested on an emulated iPhone 13; not yet tested on a real phone |
+| Native apps | Android and iOS projects (Capacitor 9). Android APK built in GitHub Actions; iOS needs a Mac to sign and install. See [docs/native-apps.md](docs/native-apps.md) |
 
 ## What the app does
 
@@ -79,7 +80,7 @@ Luxury Marine is an ad-free tide and coastal planning app that answers one quest
 
 ## How it was built
 
-- **Stack:** React 18, TypeScript (strict) and Vite 5, as an installable web app with a service worker.
+- **Stack:** React 18, TypeScript (strict) and Vite 5, as an installable web app with a service worker, wrapped as Android and iOS apps with Capacitor 9.
 - **Libraries:**
   - Zustand for state, saved on the device;
   - IndexedDB to cache forecasts;
@@ -104,6 +105,7 @@ Luxury Marine is an ad-free tide and coastal planning app that answers one quest
 | Agadir | Became the first suggested beach |
 | Analysis and activities | Charts view, Surf and Fishing views, glossary, Overview surf and fishing card |
 | PR #2 (merged) | All of the above |
+| Native apps | Capacitor Android and iOS projects, app icons and splash, alerts delivered by the phone with the app closed, share-sheet calendar export, Android back button, CI build of the APK |
 
 ### Problems found and fixed along the way
 - **Network:** the build environment blocked the tide and weather services until a network allowance was added.
@@ -120,21 +122,24 @@ Luxury Marine is an ad-free tide and coastal planning app that answers one quest
    - Otherwise make the repository public, or host on Netlify, Vercel or Cloudflare Pages.
    - The address will be https://u6517125897-hue.github.io/Notic/.
 2. **Test on your iPhone** with [docs/iphone-test.md](docs/iphone-test.md): Safari, Add to Home Screen, notifications, calendar, offline.
+   - **Android app:** install the APK from GitHub Actions (steps in [docs/native-apps.md](docs/native-apps.md)).
+   - **iPhone app:** needs a Mac with Xcode; a free Apple ID works for 7 days at a time, US$99/year for TestFlight and the App Store.
+   - Before publishing either app, replace the placeholder app ID `app.luxurymarine.tides` with a domain you own.
 3. **Calibrate Agadir:** compare one low tide with an official table (port authority or SHOM), then use Locations → Agadir → Calibrate.
 4. **Set the beach direction:** in Marine → Surf → Beach faces. Agadir's main beach probably faces west or south-west, not the estimated north-west.
 5. **Check the licence before any commercial release:** Open-Meteo is free for non-commercial use only.
 
 ## Known limits
 
-- **iPhone alerts:** web notifications fire only while the Home Screen app is open. Calendar export is the reliable reminder.
+- **iPhone alerts (web version):** web notifications fire only while the Home Screen app is open. The iOS app does not have this limit.
+- **iOS app:** compiled in CI but not yet run on a device; building and installing it needs a Mac.
 - **Map tiles:** not checked in testing; the test environment could not load them.
 - **WorldTides and Stormglass:** written but untested; they need keys.
 - **Official tables:** no official tide table outside the USA without a licensed source.
 
 ## Possible next steps
 
-- Push notifications through a small server, so iPhone alerts arrive with the app closed.
 - Licensed official tide tables for Morocco and Europe (for example SHOM).
 - Surf spot presets with known orientation, such as Taghazout, Anza and Imsouane.
 - An Arabic or French interface.
-- Packaging as a native iOS app (for example with Capacitor) for App Store distribution.
+- Store releases: signing keys, privacy policy, store listings, then Google Play internal testing and TestFlight.
