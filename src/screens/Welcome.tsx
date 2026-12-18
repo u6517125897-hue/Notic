@@ -5,7 +5,7 @@ import { loadNoaaStations } from '../lib/providers/noaa';
 import { BrandMark } from '../components/Icons';
 
 const SUGGESTIONS = [
-  { label: 'Saint-Malo, France', lat: 48.655, lon: -2.03 },
+  { label: 'Agadir, Morocco', lat: 30.415, lon: -9.605 },
   { label: 'Biarritz, France', lat: 43.49, lon: -1.57 },
   { label: 'Essaouira, Morocco', lat: 31.51, lon: -9.78 },
   { label: 'San Francisco, USA', station: '9414290' },

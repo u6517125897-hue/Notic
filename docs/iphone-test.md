@@ -7,7 +7,7 @@ It takes about 15 minutes. Everything happens on the phone.
 
 1. Open the app address in **Safari**, not in an in-app browser such as Gmail or WhatsApp.
    With GitHub Pages this is `https://u6517125897-hue.github.io/Notic/`.
-2. Tap **Saint-Malo, France** (or search for your own beach).
+2. Tap **Agadir, Morocco** (or search for your own beach).
 3. Check:
    - [ ] The next low tide shows within a few seconds, with a countdown.
    - [ ] The time in the top bar matches the beach's local time, not just your phone's.
