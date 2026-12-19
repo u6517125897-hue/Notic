@@ -9,3 +9,6 @@ dist
 *.p12
 *.mobileprovision
 play-service-account*.json
+
+# Local build settings (e.g. VITE_CARTO_KEY)
+.env*.local

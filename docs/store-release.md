@@ -5,19 +5,49 @@ You don't need a Mac. You do some one-time setup in each store and add the signi
 as GitHub secrets. Store texts, privacy answers and screenshots are in
 [store-listing.md](store-listing.md) and `store/`.
 
-## 0. Before anything else
+## Free personal release: checklist
+
+The plan: publish free under your personal accounts, then decide on business, ads or a
+premium tier once there are regular users (see [monetization.md](monetization.md)).
+
+1. **Map key (free).** Request a key at carto.com/basemaps/apikey (it arrives by email, no
+   account needed). Save it in GitHub: *Settings → Secrets and variables → Actions →
+   Variables → New repository variable*, name `CARTO_KEY`. It is a variable, not a secret,
+   because a map key is public by design. Without it, the map shows an "API KEY REQUIRED"
+   watermark; the release workflow refuses to run until it is set. For local builds, put
+   `VITE_CARTO_KEY=...` in `.env.local`.
+2. **Your name and contact email** replace `TO FILL` in `public/privacy.html` and
+   `public/support.html`. With personal accounts, both stores show your legal name as the
+   seller anyway. Use an address you're happy to publish; a separate one works fine.
+3. **Public web address** for the privacy policy (both stores) and the support page
+   (Apple). Both files are part of the web build. Free options:
+   - make this repository public, so the existing GitHub Pages workflow can publish the
+     whole web app: `https://u6517125897-hue.github.io/Notic/privacy.html`;
+   - or a small separate public repository with just the two pages on GitHub Pages;
+   - or Netlify or Cloudflare Pages connected to this private repository (free accounts),
+     which also hosts the web app.
+4. **App ID** stays `app.luxurymarine.tides` unless you change it now (see below).
+5. **Merge to `main`**, so *Release to stores* can be started from the Actions tab.
+6. **Apple** (section 1) and **Google** (section 2): app records, keys, secrets.
+7. **First builds:** run *Release to stores*; install from TestFlight on the iPhone; upload
+   the first Android bundle by hand and start the closed test.
+8. **Google's closed test:** a personal Play account needs 12 testers who stay opted in for
+   14 days before you can apply for production. Friends and family with Android phones
+   work; they join through a link Play Console gives you.
+9. **Submit** to App Review and, after the 14 days, apply for production on Play.
+
+## Before anything else
 
 1. **App ID.** It is currently `app.luxurymarine.tides`. Both stores tie the app to this ID
    for good. It only has to be unique (no domain ownership is checked). If you want a
    different one, change it in the code *before* step 2.
-2. **Privacy policy.** In `public/privacy.html`, replace the two `TO FILL` placeholders
-   (publisher name and contact email). The release workflow refuses to run until you do.
-   Both stores need a public URL for it: it is included in the web build
-   (`/privacy.html`), so it goes live wherever the web app is hosted.
-3. **Data licences.** Open-Meteo is free for non-commercial use only, and so are the
-   free CARTO map tiles. If the app belongs to a business, or ever earns money (price,
-   ads, subscriptions, or promoting a paid service), take Open-Meteo's commercial API plan
-   and a CARTO licence (or switch map tiles) before publishing.
+2. **Privacy policy and support page.** Replace the `TO FILL` placeholders (name and contact
+   email) in `public/privacy.html` and `public/support.html`. The release workflow refuses
+   to run until you do.
+3. **Data licences.** Open-Meteo is free for non-commercial use only; CARTO's free key
+   covers non-commercial use up to 5 million map tiles a month. A free personal app with
+   no ads fits both. Earning money in any way (price, ads, subscriptions, promoting a paid
+   service) makes it commercial: see [monetization.md](monetization.md).
 
 ## 1. Apple (App Store and TestFlight)
 

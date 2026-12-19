@@ -11,6 +11,15 @@ import { addDays, dayKey, fmtDay, fmtRelative, fmtTime, startOfDay } from '../li
 import { fmtHeight } from '../lib/format';
 import { IconClose, IconSearch, IconStar, IconTarget } from '../components/Icons';
 import { tideState } from '../lib/tide/analysis';
+
+/**
+ * CARTO dark basemap. Since September 2026 CARTO stamps tiles requested
+ * without a key with "API KEY REQUIRED". The key is free (carto.com/basemaps/apikey),
+ * public by design, and baked in at build time from VITE_CARTO_KEY
+ * (GitHub repository variable CARTO_KEY in CI, .env.local for local builds).
+ */
+const CARTO_KEY = (import.meta.env.VITE_CARTO_KEY as string | undefined)?.trim();
+const CARTO_TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png' + (CARTO_KEY ? `?key=${encodeURIComponent(CARTO_KEY)}` : '');
 import { LocationSettings } from '../components/LocationSettings';
 
 export function Locations() {
@@ -175,7 +184,7 @@ function MapPicker({ onAdded, active }: { onAdded(id: string): void; active?: Co
   useEffect(() => {
     if (!ref.current || mapRef.current) return;
     const map = L.map(ref.current, { preferCanvas: true, worldCopyJump: true, zoomControl: true }).setView(active ? [active.lat, active.lon] : [30, -20], active ? 9 : 2);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    L.tileLayer(CARTO_TILES, {
       attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
       subdomains: 'abcd',
       maxZoom: 18,

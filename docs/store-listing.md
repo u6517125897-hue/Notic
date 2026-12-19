@@ -68,7 +68,7 @@ Your places and reminders stay on your phone. Works offline with the last foreca
 
 Forecasts are predictions. Always check local conditions, official tide tables and warnings before going out; the app never declares a place or time safe.
 
-Weather and marine data: Open-Meteo. US tides: NOAA CO-OPS.
+Weather and marine data: Open-Meteo. US tides: NOAA CO-OPS. Maps: © OpenStreetMap contributors, © CARTO.
 ```
 
 ## What's new (first release)
@@ -130,5 +130,5 @@ app: alerts with the app closed, offline use, sharing.
 | Field | Value |
 |---|---|
 | Privacy policy URL | where `privacy.html` is hosted, e.g. `https://<your-site>/privacy.html` |
-| Support URL (App Store, required) | a page or the privacy URL with your contact email |
+| Support URL (App Store, required) | where `support.html` is hosted, e.g. `https://<your-site>/support.html` |
 | Contact email (Play, required) | your support address |

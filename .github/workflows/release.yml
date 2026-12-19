@@ -55,10 +55,18 @@ jobs:
       - uses: actions/checkout@v4
       - id: v
         run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
-      - name: Privacy policy is filled in
+      - name: Privacy policy and support page are filled in
         run: |
-          if grep -n 'TO FILL' public/privacy.html; then
-            echo "::error file=public/privacy.html::Replace the TO FILL placeholders (developer name and contact email) before releasing."
+          if grep -n 'TO FILL' public/privacy.html public/support.html; then
+            echo "::error::Replace the TO FILL placeholders (name and contact email) in public/privacy.html and public/support.html before releasing."
+            exit 1
+          fi
+      - name: Map key is set
+        env:
+          CARTO_KEY: ${{ vars.CARTO_KEY }}
+        run: |
+          if [ -z "$CARTO_KEY" ]; then
+            echo "::error::Repository variable CARTO_KEY is empty. Without it the map shows an 'API KEY REQUIRED' watermark (free key: carto.com/basemaps/apikey; see docs/store-release.md)."
             exit 1
           fi
       - name: Tag matches package.json version
@@ -104,6 +112,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          VITE_CARTO_KEY: ${{ vars.CARTO_KEY }}
       - run: npx cap sync android
       - name: Restore upload key
         env:
@@ -173,6 +183,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_CARTO_KEY: ${{ vars.CARTO_KEY }}
       - run: npx cap sync ios
       - name: Restore App Store Connect API key
         env:
