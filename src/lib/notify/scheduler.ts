@@ -49,7 +49,7 @@ let channelReady: Promise<unknown> | undefined;
 async function nativeChannel() {
   const ln = await native();
   channelReady ??= ln
-    .createChannel({ id: CHANNEL, name: 'Tide alerts', description: 'Reminders before low tides', importance: 4, visibility: 1, lights: true, lightColor: '#49C5C1', vibration: true })
+    .createChannel({ id: CHANNEL, name: 'Tide alerts', description: 'Reminders before low tides', importance: 4, visibility: 1, lights: true, lightColor: '#8ED9CF', vibration: true })
     .catch(() => undefined);
   await channelReady;
   return ln;
@@ -66,7 +66,7 @@ const nativeNotification = (n: ScheduledNotification, at: number) => ({
   schedule: { at: new Date(at), allowWhileIdle: true },
   channelId: CHANNEL,
   smallIcon: 'ic_stat_tide',
-  iconColor: '#D6B779',
+  iconColor: '#D4B26A',
   extra: { locationId: n.locationId, reminderId: n.reminderId },
 });
 

@@ -201,7 +201,7 @@ function MapPicker({ onAdded, active }: { onAdded(id: string): void; active?: Co
     if (!map || !stations.length) return;
     const layer = L.layerGroup();
     for (const s of stations) {
-      L.circleMarker([s.lat, s.lon], { radius: s.type === 'R' ? 4 : 3, color: '#D6B779', weight: 1, fillColor: s.observed ? '#49C5C1' : '#D6B779', fillOpacity: 0.8 })
+      L.circleMarker([s.lat, s.lon], { radius: s.type === 'R' ? 4 : 3, color: '#D4B26A', weight: 1, fillColor: s.observed ? '#8ED9CF' : '#D4B26A', fillOpacity: 0.8 })
         .on('click', (e) => { L.DomEvent.stopPropagation(e); setPicked({ lat: s.lat, lon: s.lon, station: s }); })
         .bindTooltip(`${s.name}${s.state ? `, ${s.state}` : ''}`)
         .addTo(layer);
@@ -215,7 +215,7 @@ function MapPicker({ onAdded, active }: { onAdded(id: string): void; active?: Co
     const map = mapRef.current;
     if (!map) return;
     marker.current?.remove();
-    if (picked) marker.current = L.circleMarker([picked.lat, picked.lon], { radius: 8, color: '#F4F6F7', weight: 2, fillOpacity: 0 }).addTo(map);
+    if (picked) marker.current = L.circleMarker([picked.lat, picked.lon], { radius: 8, color: '#F3F0E6', weight: 2, fillOpacity: 0 }).addTo(map);
   }, [picked]);
 
   const near = useMemo(() => (picked && !picked.station ? nearestStations(stations, picked.lat, picked.lon, 3, 60) : []), [picked, stations]);

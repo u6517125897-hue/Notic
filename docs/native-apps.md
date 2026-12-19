@@ -94,7 +94,7 @@ an App Store Connect API key and uploads it to TestFlight, with no Mac needed.
 
 - **Web code** (`src/`): `npm run build && npx cap sync`, then run again.
 - **Icons and splash**: edit the glyph in `scripts/make-native-assets.cjs`, then
-  `node scripts/make-native-assets.cjs && npx capacitor-assets generate --android --ios --iconBackgroundColor '#071521' --iconBackgroundColorDark '#071521' --splashBackgroundColor '#071521' --splashBackgroundColorDark '#071521'`.
+  `node scripts/make-native-assets.cjs && npx capacitor-assets generate --android --ios --iconBackgroundColor '#0A231C' --iconBackgroundColorDark '#0A231C' --splashBackgroundColor '#0A231C' --splashBackgroundColorDark '#0A231C'`.
 - **Name under the icon**: `android/app/src/main/res/values/strings.xml`
   (`app_name`) and `CFBundleDisplayName` in `ios/App/App/Info.plist`.
 - **Version**: `versionCode`/`versionName` in `android/app/build.gradle`;

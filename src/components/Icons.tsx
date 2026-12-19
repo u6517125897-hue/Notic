@@ -31,9 +31,9 @@ export const IconWindArrow = ({ deg = 0, ...p }: P & { deg?: number }) => (
 export function BrandMark(p: P) {
   return (
     <svg viewBox="0 0 40 40" aria-label="Luxury Marine" role="img" {...p}>
-      <circle cx="20" cy="20" r="18.5" fill="none" stroke="#D6B779" strokeWidth="1" />
-      <path d="M6 22c3.5 0 3.5-6 7-6s3.5 9 7 9 3.5-9 7-9 3.5 6 7 6" fill="none" stroke="#49C5C1" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="20" cy="25" r="1.8" fill="#D6B779" />
+      <circle cx="20" cy="20" r="18.5" fill="none" stroke="#D4B26A" strokeWidth="1" />
+      <path d="M6 22c3.5 0 3.5-6 7-6s3.5 9 7 9 3.5-9 7-9 3.5 6 7 6" fill="none" stroke="#8ED9CF" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="20" cy="25" r="1.8" fill="#D4B26A" />
     </svg>
   );
 }

@@ -10,12 +10,12 @@ const root = path.join(__dirname, '..');
 const out = path.join(root, 'assets');
 fs.mkdirSync(out, { recursive: true });
 
-const NAVY = '#071521';
+const NAVY = '#0A231C';
 // The glyph from public/icon-maskable.svg: ring, tide curve, low-water dot.
 const glyph =
-  '<circle cx="256" cy="256" r="150" fill="none" stroke="#D6B779" stroke-width="7"/>' +
-  '<path d="M140 272c31 0 31-52 62-52s31 78 54 78 31-78 54-78 31 52 62 52" fill="none" stroke="#49C5C1" stroke-width="13" stroke-linecap="round"/>' +
-  '<circle cx="256" cy="298" r="13" fill="#D6B779"/>';
+  '<circle cx="256" cy="256" r="150" fill="none" stroke="#D4B26A" stroke-width="7"/>' +
+  '<path d="M140 272c31 0 31-52 62-52s31 78 54 78 31-78 54-78 31 52 62 52" fill="none" stroke="#8ED9CF" stroke-width="13" stroke-linecap="round"/>' +
+  '<circle cx="256" cy="298" r="13" fill="#D4B26A"/>';
 
 const svg = (size, { bg, glyphScale = 1 }) => {
   const g = 512 * glyphScale;

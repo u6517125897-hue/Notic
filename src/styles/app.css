@@ -1,25 +1,26 @@
 :root {
-  --navy: #071521;
-  --ocean: #0b1f2d;
-  --marine: #102b3b;
-  --gold: #d6b779;
-  --turquoise: #49c5c1;
-  --white: #f4f6f7;
-  --silver: #aebbc5;
+  --navy: #0A231C;
+  --ocean: #0f2f26;
+  --marine: #1b4236;
+  --gold: #d4b26a;
+  --turquoise: #8ed9cf;
+  --white: #f3f0e6;
+  --silver: #afc2b9;
 
-  --line: rgba(174, 187, 197, 0.14);
-  --line-strong: rgba(174, 187, 197, 0.28);
-  --gold-wash: rgba(214, 183, 121, 0.12);
-  --turq-wash: rgba(73, 197, 193, 0.12);
-  --silver-dim: #7f909c;
+  --line: rgba(175, 194, 185, 0.14);
+  --line-strong: rgba(175, 194, 185, 0.28);
+  --gold-wash: rgba(212, 178, 106, 0.12);
+  --turq-wash: rgba(142, 217, 207, 0.12);
+  --silver-dim: #8aa398;
   --warn: #e0a96d;
   --danger: #e57f72;
 
-  --display: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --r-1: 2px;
-  --r-2: 4px;
+  --r-1: 14px;
+  --r-2: 999px;
+  --r-3: 10px;
   --pad: clamp(16px, 3vw, 28px);
   --rail: 84px;
   color-scheme: dark;
@@ -67,7 +68,7 @@ a { color: var(--turquoise); }
 .topbar {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: 14px; padding: 14px var(--pad);
-  background: rgba(7, 21, 33, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+  background: rgba(10, 35, 28, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
   /* Clear the iPhone status bar / notch when running from the Home Screen. */
   padding-top: calc(14px + env(safe-area-inset-top));
   padding-left: calc(var(--pad) + env(safe-area-inset-left));
@@ -93,7 +94,7 @@ a { color: var(--turquoise); }
   .rail {
     position: fixed; bottom: 0; top: auto; left: 0; right: 0; height: auto; z-index: 30;
     flex-direction: row; justify-content: space-around; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-    border-right: 0; border-top: 1px solid var(--line); background: rgba(7, 21, 33, 0.97);
+    border-right: 0; border-top: 1px solid var(--line); background: rgba(10, 35, 28, 0.97);
   }
   .brand { display: none; }
   .nav-btn { width: auto; flex: 1; font-size: 10.5px; }
@@ -136,7 +137,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .btn:hover { border-color: var(--silver); }
 .btn svg { width: 16px; height: 16px; }
 .btn-gold { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 600; }
-.btn-gold:hover { background: #e2c690; border-color: #e2c690; }
+.btn-gold:hover { background: #e0c487; border-color: #e0c487; }
 .btn-quiet { border-color: transparent; color: var(--silver); padding: 0 8px; }
 .btn-quiet:hover { color: var(--white); border-color: transparent; }
 .btn[disabled] { opacity: 0.45; cursor: default; }
@@ -163,11 +164,11 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
 /* ---------- Status ---------- */
-.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 2px 8px; border-radius: var(--r-1); border: 1px solid var(--line-strong); color: var(--silver); white-space: nowrap; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 3px 10px; border-radius: var(--r-2); border: 1px solid var(--line-strong); color: var(--silver); white-space: nowrap; }
 .badge i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: inline-block; }
-.rate-Exceptional { color: var(--gold); border-color: rgba(214, 183, 121, 0.6); background: var(--gold-wash); }
-.rate-Excellent { color: var(--gold); border-color: rgba(214, 183, 121, 0.35); }
-.rate-Good { color: var(--turquoise); border-color: rgba(73, 197, 193, 0.35); }
+.rate-Exceptional { color: var(--gold); border-color: rgba(212, 178, 106, 0.6); background: var(--gold-wash); }
+.rate-Excellent { color: var(--gold); border-color: rgba(212, 178, 106, 0.35); }
+.rate-Good { color: var(--turquoise); border-color: rgba(142, 217, 207, 0.35); }
 .rate-Moderate { color: var(--silver); }
 .rate-Limited { color: var(--silver-dim); }
 .conf-high { color: var(--turquoise); }
@@ -177,9 +178,9 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .hazard svg { width: 14px; height: 14px; flex: none; }
 .hazard.warning { color: var(--danger); }
 .hazard.caution { color: var(--warn); }
-.notice { border-left: 2px solid var(--gold); padding: 10px 14px; background: var(--gold-wash); color: var(--white); font-size: 13.5px; border-radius: 0 var(--r-1) var(--r-1) 0; }
-.notice.info { border-color: var(--turquoise); background: var(--turq-wash); }
-.notice.error { border-color: var(--danger); background: rgba(229, 127, 114, 0.1); }
+.notice { border: 1px solid rgba(212, 178, 106, 0.35); padding: 10px 14px; background: var(--gold-wash); color: var(--white); font-size: 13.5px; border-radius: var(--r-3); }
+.notice.info { border-color: rgba(142, 217, 207, 0.35); background: var(--turq-wash); }
+.notice.error { border-color: rgba(229, 127, 114, 0.45); background: rgba(229, 127, 114, 0.1); }
 .notice p { margin: 0; }
 .notice p + p { margin-top: 6px; }
 .skeleton { background: linear-gradient(90deg, var(--ocean), var(--marine), var(--ocean)); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; border-radius: var(--r-1); }
@@ -199,7 +200,7 @@ table.data td.strong { font-weight: 600; }
 table.data .r { text-align: right; }
 
 /* ---------- Overlay sheets ---------- */
-.sheet-backdrop { position: fixed; inset: 0; background: rgba(3, 10, 16, 0.7); z-index: 50; display: flex; justify-content: flex-end; }
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(3, 14, 11, 0.7); z-index: 50; display: flex; justify-content: flex-end; }
 .sheet { width: min(520px, 100%); height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: var(--ocean); border-left: 1px solid var(--line-strong); padding: calc(22px + env(safe-area-inset-top)) calc(var(--pad) + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) var(--pad); display: flex; flex-direction: column; gap: 22px; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; }
 .list { display: flex; flex-direction: column; }

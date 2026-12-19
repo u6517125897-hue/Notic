@@ -20,7 +20,6 @@
     "@capacitor/local-notifications": "^9.0.1",
     "@capacitor/share": "^9.0.2",
     "@capacitor/splash-screen": "^9.0.2",
-    "@fontsource/bodoni-moda": "^5.3.1",
     "@fontsource/instrument-sans": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "@photostructure/tz-lookup": "^11.8.0",

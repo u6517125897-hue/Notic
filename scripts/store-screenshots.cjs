@@ -71,11 +71,11 @@ async function settle(p) {
   // Google Play feature graphic, 1024 × 500.
   const p = await browser.newPage({ viewport: { width: 1024, height: 500 } });
   const icon = fs.readFileSync(path.join(__dirname, '..', 'public', 'icon-maskable.svg'), 'utf8').replace(/<rect[^>]*\/>/, '').replace('<svg ', '<svg width="300" height="300" ');
-  await p.setContent(`<html><body style="margin:0;width:1024px;height:500px;background:linear-gradient(120deg,#071521 0%,#0B1F2D 60%,#102B3B 100%);display:flex;align-items:center;gap:40px;padding:0 70px;box-sizing:border-box;font-family:Georgia,serif;color:#F4F6F7">
+  await p.setContent(`<html><body style="margin:0;width:1024px;height:500px;background:linear-gradient(120deg,#0A231C 0%,#0F2F26 60%,#1B4236 100%);display:flex;align-items:center;gap:40px;padding:0 70px;box-sizing:border-box;font-family:Georgia,serif;color:#F3F0E6">
     ${icon}
     <div><div style="font-size:64px;letter-spacing:.5px">Luxury Marine</div>
-    <div style="font:500 26px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;color:#AEBBC5;margin-top:14px">When is low tide, how long does it last,<br>and when does the water come back?</div>
-    <div style="width:80px;height:3px;background:#D6B779;margin-top:26px"></div></div></body></html>`);
+    <div style="font:500 26px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;color:#AFC2B9;margin-top:14px">When is low tide, how long does it last,<br>and when does the water come back?</div>
+    <div style="width:80px;height:3px;background:#D4B26A;margin-top:26px"></div></div></body></html>`);
   await p.screenshot({ path: path.join(out, 'play-feature-graphic.png') });
   fs.copyFileSync(path.join(__dirname, '..', 'public', 'icon-512.png'), path.join(out, 'play-icon-512.png'));
   console.log('wrote play-feature-graphic.png, play-icon-512.png');

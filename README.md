@@ -23,7 +23,7 @@ For a one-page overview of the project, its status and what is left to do, see *
 
 | Screen | Purpose |
 |---|---|
-| **Overview** | Next low tide (time, height, countdown), current predicted level and direction, rate of change, previous and next high tide, when the tide turns, and observed water level where a sensor exists. Below: the 30-hour tide graph, the coming low tides, the next 15 days as rated bars, today's best surf session and fishing time, and conditions now. |
+| **Overview** | The binnacle dial: air, wind, waves and tide at one moment around a 24-hour ring with daylight and the low-water windows; drag the slider or pick a day to move it. Next low tide (time, height, countdown), current predicted level and direction, rate of change, previous and next high tide, when the tide turns, and observed water level where a sensor exists. Below: the 30-hour tide graph, the coming low tides, the next 15 days as rated bars, today's best surf session and fishing time, and conditions now. |
 | **Tides** | Interactive tide graph for any forecast day (tap, drag or use the arrow keys to read any time). Shows the day's high and low waters with durations, the upcoming tidal events, and sun and moon. Overlays for observed level (NOAA) and modelled sea level including weather (Open-Meteo). |
 | **Planner** | **15-day outlook**: one bar and one row per day, rated Great, Good, Fair or Poor from that day's best low-tide outing (tide height, how long the water stays low, daylight) and its weather, wind and waves. The three best days are marked. Each day says what its rating is based on, because waves are forecast about 10 days ahead and weather 16. The Overview shows the same 15 bars. **Low tide planner**: calendar or list over 7, 14 or 30 days, ratings, previous and next high, falling and rising durations, and how long the water stays low. You can compare up to four dates side by side. **Best coastal windows**: pick 1 to 4 hours on the shore and it finds the arrival time that keeps the water lowest for your whole stay, with weather, wind and waves for that window, hazards, reminders and calendar export. |
 | **Marine** | Four views. **Forecast**: hourly wind (speed, gusts, direction), waves and swell, weather, sun and moon times, moon phase and solunar periods. **Charts**: 3, 7, 16 or 35 days of daily tidal range (spring and neap, with moon phases), the lowest tide each day, the weather's effect on sea level (measured or modelled minus predicted), wind and gusts, waves and swell, swell period, air and sea temperature, rain and pressure. Every chart has a crosshair tooltip, keyboard reading and a table view. **Surf**: an hourly 0–10 rating for beginner, intermediate or advanced from wave size, swell period and wind relative to the way the beach faces (estimated from the waves, or set by you), with the best session each day. **Fishing**: an hourly 0–10 rating from solunar periods, dawn and dusk, tidal flow, the early flood, new and full moon and the barometer, minus gusts, big waves and storms, with the best one or two windows each day. |
@@ -116,7 +116,7 @@ docs/
 store/            store screenshots and graphics (scripts/store-screenshots.cjs)
 ```
 
-Chart colours (turquoise `#26A6A2`, amber `#C89134`, violet `#8B7FD9`) are darker steps of the brand hues, chosen because they pass colour-blind separation and 3:1 contrast checks on the dark surface; the lighter brand colours do not.
+Chart colours (sea glass `#5FB8AC`, amber `#C89134`, violet `#8B7FD9`) are separate from the brand accents, chosen to stay apart for colour-blind readers and above 3:1 contrast on the dark green surface.
 
 To add a tide source, write a function returning a `TideSeries` (curve, extremes, datum, coverage, confidence notes, attribution) and register it in `lib/providers/registry.ts`.
 
@@ -177,4 +177,4 @@ Open-Meteo is free for non-commercial use only. A paid or public release needs a
 
 ## Attribution
 
-Tide predictions and observations: NOAA CO-OPS. Sea level, waves and weather: Open-Meteo (CC BY 4.0). Map: © OpenStreetMap contributors, © CARTO. Typefaces: Bodoni Moda and Instrument Sans (SIL OFL). Sun and moon algorithms adapted from SunCalc (BSD-2-Clause).
+Tide predictions and observations: NOAA CO-OPS. Sea level, waves and weather: Open-Meteo (CC BY 4.0). Map: © OpenStreetMap contributors, © CARTO. Typefaces: Instrument Serif and Instrument Sans (SIL OFL). Sun and moon algorithms adapted from SunCalc (BSD-2-Clause).

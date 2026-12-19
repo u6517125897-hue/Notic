@@ -20,8 +20,9 @@ Luxury Marine is an ad-free tide and coastal planning app that answers one quest
 ## What the app does
 
 ### Overview: the answer at a glance
+- The binnacle dial: air, wind, waves and tide at one moment, around a 24-hour ring that shows daylight, the low-water windows and the time shown.
+- A slider moves the dial through the day; seven day buttons move it through the week, each with that day's low water by daylight.
 - Next low tide: time, height, countdown, and how long the water stays near its lowest.
-- Water level now, rising or falling and how fast. Previous and next high tide.
 - Interactive 30-hour tide graph.
 - The next 15 days as rated bars.
 - Today's best surf session and fishing time.
@@ -86,11 +87,11 @@ Luxury Marine is an ad-free tide and coastal planning app that answers one quest
   - IndexedDB to cache forecasts;
   - Leaflet for the map;
   - offline time-zone lookup.
-- **Fonts:** Bodoni Moda for headings, Instrument Sans for text.
-- **Palette:**
-  - backgrounds: Midnight Navy #071521, Deep Ocean #0B1F2D, Marine Blue #102B3B;
-  - accents: Champagne Gold #D6B779, Ocean Turquoise #49C5C1;
-  - text: Soft White #F4F6F7, Muted Silver #AEBBC5;
+- **Fonts:** Instrument Serif for headings and figures, Instrument Sans for text.
+- **Palette (racing green and gold):**
+  - backgrounds: Racing Green #0A231C, Deep Green #0F2F26, Ring Green #1B4236;
+  - accents: Gold #D4B26A, Sea Glass #8ED9CF (low water);
+  - text: Ivory #F3F0E6, Sage Silver #AFC2B9;
   - chart lines: darker steps of these hues, checked for colour-blind contrast.
 - **Modular data sources:** each source is one module that returns the same tide format. A new source, for example a licensed official table, plugs in without other changes.
 - **Size:** about 6,600 lines of application code and 390 lines of tests; the production build is 1.4 MB, including fonts and the station list.
@@ -106,6 +107,7 @@ Luxury Marine is an ad-free tide and coastal planning app that answers one quest
 | Analysis and activities | Charts view, Surf and Fishing views, glossary, Overview surf and fishing card |
 | PR #2 (merged) | All of the above |
 | Native apps | Capacitor Android and iOS projects, app icons and splash, alerts delivered by the phone with the app closed, share-sheet calendar export, Android back button, CI build of the APK |
+| Redesign | Racing green and gold palette, Instrument Serif, rounder shapes; the binnacle dial on Overview with a time slider and day strip; new icon and splash colours |
 | Store release | Signed builds and uploads to Play and TestFlight from GitHub Actions, privacy policy (also in Settings), store texts, screenshots; fixed small-phone layout (page wider than the screen on Tides and Locations) |
 
 ### Problems found and fixed along the way
