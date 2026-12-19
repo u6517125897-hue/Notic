@@ -106,6 +106,7 @@ Luxury Marine is an ad-free tide and coastal planning app that answers one quest
 | Analysis and activities | Charts view, Surf and Fishing views, glossary, Overview surf and fishing card |
 | PR #2 (merged) | All of the above |
 | Native apps | Capacitor Android and iOS projects, app icons and splash, alerts delivered by the phone with the app closed, share-sheet calendar export, Android back button, CI build of the APK |
+| Store release | Signed builds and uploads to Play and TestFlight from GitHub Actions, privacy policy (also in Settings), store texts, screenshots; fixed small-phone layout (page wider than the screen on Tides and Locations) |
 
 ### Problems found and fixed along the way
 - **Network:** the build environment blocked the tide and weather services until a network allowance was added.
@@ -124,7 +125,7 @@ Luxury Marine is an ad-free tide and coastal planning app that answers one quest
 2. **Test on your iPhone** with [docs/iphone-test.md](docs/iphone-test.md): Safari, Add to Home Screen, notifications, calendar, offline.
    - **Android app:** install the APK from GitHub Actions (steps in [docs/native-apps.md](docs/native-apps.md)).
    - **iPhone app:** needs a Mac with Xcode; a free Apple ID works for 7 days at a time, US$99/year for TestFlight and the App Store.
-   - Before publishing either app, replace the placeholder app ID `app.luxurymarine.tides` with a domain you own.
+   - **Publish:** follow [docs/store-release.md](docs/store-release.md): fill in the privacy policy, create the app in both stores, add the signing keys as GitHub secrets, run *Release to stores*.
 3. **Calibrate Agadir:** compare one low tide with an official table (port authority or SHOM), then use Locations → Agadir → Calibrate.
 4. **Set the beach direction:** in Marine → Surf → Beach faces. Agadir's main beach probably faces west or south-west, not the estimated north-west.
 5. **Check the licence before any commercial release:** Open-Meteo is free for non-commercial use only.
@@ -142,4 +143,4 @@ Luxury Marine is an ad-free tide and coastal planning app that answers one quest
 - Licensed official tide tables for Morocco and Europe (for example SHOM).
 - Surf spot presets with known orientation, such as Taghazout, Anza and Imsouane.
 - An Arabic or French interface.
-- Store releases: signing keys, privacy policy, store listings, then Google Play internal testing and TestFlight.
+- First store release (the release workflow, listing texts, privacy policy and screenshots are ready; the accounts setup is yours).

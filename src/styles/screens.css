@@ -19,7 +19,7 @@
 .turning-line svg { width: 16px; height: 16px; }
 
 @media (max-width: 980px) {
-  .hero { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-main { border-right: 0; border-bottom: 1px solid var(--line); padding: 22px 20px; }
   .hero-side { padding: 18px 20px; }
 }
@@ -106,7 +106,7 @@
 .window .side { display: flex; flex-direction: column; gap: 8px; }
 .window .mini { width: 100%; height: 64px; }
 @media (max-width: 980px) {
-  .window { grid-template-columns: 1fr; gap: 12px; }
+  .window { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 
 /* ---------- Compare ---------- */
@@ -128,7 +128,7 @@
 .search-results { border: 1px solid var(--line); border-radius: var(--r-1); background: var(--ocean); padding: 0 16px; }
 .loc-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
 .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
-@media (max-width: 980px) { .two-col { grid-template-columns: 1fr; } .map { height: 340px; } }
+@media (max-width: 980px) { .two-col { grid-template-columns: minmax(0, 1fr); } .map { height: 340px; } }
 
 /* ---------- Marine ---------- */
 .hourly { display: grid; grid-auto-flow: column; grid-auto-columns: 62px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-1); background: var(--ocean); }
@@ -277,10 +277,10 @@
 .act-wins { display: flex; flex-direction: column; gap: 10px; }
 .act-win { display: flex; flex-direction: column; gap: 3px; }
 @media (max-width: 760px) {
-  .act-row { grid-template-columns: 1fr; padding: 12px; }
+  .act-row { grid-template-columns: minmax(0, 1fr); padding: 12px; }
   .act-day { grid-row: auto; flex-direction: row; gap: 8px; align-items: baseline; }
   .act-notes { grid-column: 1; }
-  .seg-views { align-self: stretch; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .seg-views { align-self: stretch; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .seg-views button { padding: 9px 4px; }
   .tc-head { padding: 0 12px; }
   .tc-table { margin: 0 12px; }

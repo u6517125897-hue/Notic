@@ -110,7 +110,7 @@ export function MarineSurf({ loc, series, cond, now }: { loc: CoastalLocation; s
 
       <TimeChart
         title="Surf rating by hour"
-        subtitle={`0–10 for a ${L.name.toLowerCase()} surfer. Dark hours score zero.`}
+        subtitle={`0–10 for ${/^[aeiou]/i.test(L.name) ? 'an' : 'a'} ${L.name.toLowerCase()} surfer. Dark hours score zero.`}
         series={[{ id: 'surf', label: 'Surf rating', color: SERIES[0], kind: 'bars', points: hours.map((h) => ({ t: h.t, v: h.score })), barMs: HOUR }]}
         refs={[{ v: 5.5, label: 'Good' }]}
         from={now - 2 * HOUR} to={chartTo} tz={tz} now={now} timeFormat={timeFormat} fmt={(v) => `${v.toFixed(1)} / 10`} zero minSpan={10}

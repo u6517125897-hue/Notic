@@ -111,6 +111,9 @@ public/
 docs/
   iphone-test.md  step-by-step test on a real iPhone
   native-apps.md  install and build the Android and iOS apps
+  store-release.md  signing keys, store records and the release workflow
+  store-listing.md  store texts, privacy answers, review notes
+store/            store screenshots and graphics (scripts/store-screenshots.cjs)
 ```
 
 Chart colours (turquoise `#26A6A2`, amber `#C89134`, violet `#8B7FD9`) are darker steps of the brand hues, chosen because they pass colour-blind separation and 3:1 contrast checks on the dark surface; the lighter brand colours do not.
@@ -128,7 +131,7 @@ Forecasts are cached in IndexedDB (6 to 24 h depending on source), so recently v
 
 ## Android and iOS apps
 
-`android/` and `ios/` are Capacitor 9 projects that wrap the same build. The **Native apps** workflow builds an installable Android debug APK on every change (download it from the run's *Artifacts*) and, on demand, compiles the iOS app. Install, signing and store steps are in **[docs/native-apps.md](docs/native-apps.md)**.
+`android/` and `ios/` are Capacitor 9 projects that wrap the same build. The **Native apps** workflow builds an installable Android debug APK on every change (download it from the run's *Artifacts*) and, on demand, compiles the iOS app. Install steps are in **[docs/native-apps.md](docs/native-apps.md)**. The **Release to stores** workflow signs both apps and uploads them to Google Play and App Store Connect (TestFlight): setup in **[docs/store-release.md](docs/store-release.md)**, store texts and privacy answers in [docs/store-listing.md](docs/store-listing.md), screenshots in `store/`.
 
 ## Glossary
 

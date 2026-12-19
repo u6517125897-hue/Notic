@@ -51,9 +51,9 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx cap sync android
-      - name: Build debug APK
+      - name: Build debug APK and check the release build (unsigned, minified)
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        run: ./gradlew assembleDebug bundleRelease --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: luxury-marine-android-debug
@@ -61,7 +61,7 @@ jobs:
           retention-days: 30
 
   ios:
-    name: iOS (simulator compile)
+    name: iOS (Release compile)
     if: (github.event_name == 'workflow_dispatch' && inputs.ios) || contains(github.event.head_commit.message, '[ios]')
     runs-on: macos-latest
     timeout-minutes: 40
@@ -74,10 +74,10 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx cap sync ios
-      - name: Compile for the iOS Simulator (no signing)
+      - name: Compile the Release build for iPhone (no signing)
+        shell: bash -eo pipefail {0}
         run: |
           xcodebuild -version
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO build | tail -n 40
-          test "${PIPESTATUS[0]}" -eq 0
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 40

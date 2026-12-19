@@ -4,9 +4,10 @@ import type { CapacitorConfig } from '@capacitor/cli';
  * Native shells for Android and iOS. The web app in dist/ is copied into
  * each native project by `npx cap sync`.
  *
- * appId is the store identifier (reverse domain). It cannot be changed after
- * the app is published on Google Play or the App Store, so replace the
- * placeholder with a domain you own before the first release.
+ * appId is the store identifier (reverse-domain style). It must be unique and
+ * cannot change once the app is in Google Play or App Store Connect. To change
+ * it, also update applicationId in android/app/build.gradle and
+ * PRODUCT_BUNDLE_IDENTIFIER in the iOS project (docs/store-release.md).
  */
 const config: CapacitorConfig = {
   appId: 'app.luxurymarine.tides',

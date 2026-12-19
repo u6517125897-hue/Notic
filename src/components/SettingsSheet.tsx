@@ -3,6 +3,7 @@ import { useStore } from '../state/store';
 import { PROVIDERS } from '../lib/providers/registry';
 import { Sheet } from './Sheet';
 import { DeviceCheck } from './DeviceCheck';
+import { PrivacySheet } from './PrivacySheet';
 
 export function SettingsSheet({ onClose }: { onClose(): void }) {
   const settings = useStore((s) => s.settings);
@@ -10,6 +11,8 @@ export function SettingsSheet({ onClose }: { onClose(): void }) {
   const [wt, setWt] = useState(settings.keys.worldtides ?? '');
   const [sg, setSg] = useState(settings.keys.stormglass ?? '');
   const [saved, setSaved] = useState(false);
+  const [privacy, setPrivacy] = useState(false);
+  if (privacy) return <PrivacySheet onClose={() => setPrivacy(false)} />;
   return (
     <Sheet title="Settings" onClose={onClose}>
       <div className="field">
@@ -61,7 +64,10 @@ export function SettingsSheet({ onClose }: { onClose(): void }) {
         </div>
       </div>
       <DeviceCheck />
-      <p className="small dim" style={{ margin: 0 }}>No ads, no tracking. Your locations and reminders are stored only in this browser.</p>
+      <p className="small dim" style={{ margin: 0 }}>
+        No ads, no tracking. Your locations and reminders are stored only on this device.{' '}
+        <button className="btn btn-quiet" style={{ padding: 0, minHeight: 0 }} onClick={() => setPrivacy(true)}>Privacy policy</button>
+      </p>
     </Sheet>
   );
 }

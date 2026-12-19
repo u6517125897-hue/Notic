@@ -53,17 +53,8 @@ cd android && ./gradlew assembleDebug   # → app/build/outputs/apk/debug/app-de
 
 ### Google Play
 
-1. A Google Play developer account (one-time US$25).
-2. Change `appId` in `capacitor.config.ts` (and `applicationId`/`namespace` in
-   `android/app/build.gradle`) to a domain you own. It cannot change after the
-   first upload.
-3. Create an upload key and build a signed bundle: Android Studio →
-   *Build → Generate Signed App Bundle*. Keep the key safe.
-4. Upload the `.aab` to an *Internal testing* track first.
-
-Play asks for a privacy policy and a *Data safety* form. The app sends the
-coordinates of saved places to the forecast services (Open-Meteo, NOAA and,
-if you add keys, WorldTides or Stormglass) and collects nothing else.
+See **[store-release.md](store-release.md)**: GitHub Actions builds the signed
+bundle and can upload it to Play.
 
 ## iPhone
 
@@ -96,13 +87,8 @@ With a free Apple ID the app stops opening after 7 days; run it from Xcode again
 
 ### TestFlight and the App Store
 
-An Apple Developer Program membership (US$99 a year) removes the 7-day limit,
-lets you invite testers through TestFlight and publish on the App Store.
-In Xcode: *Product → Archive → Distribute App → App Store Connect*.
-
-App Store review needs a privacy policy URL and the *App Privacy* answers (as
-for Play above). `ITSAppUsesNonExemptEncryption` is already set to `NO` (the
-app only uses standard HTTPS).
+See **[store-release.md](store-release.md)**: GitHub Actions signs the app with
+an App Store Connect API key and uploads it to TestFlight, with no Mac needed.
 
 ## Changing things
 
