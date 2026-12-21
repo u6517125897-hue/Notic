@@ -20,7 +20,8 @@ Luxury Marine is an ad-free tide and coastal planning app that answers one quest
 ## What the app does
 
 ### Overview: the answer at a glance
-- The binnacle dial: air, wind, waves and tide at one moment, around a 24-hour ring that shows daylight, the low-water windows and the time shown.
+- A search field at the top, and Agadir shown by default on first launch.
+- The watch: a traditional 12-hour clock with a compass (north up, the wind arrow), a tide gauge and tonight's moon. Coloured rings round the edge show low water, fishing periods and daylight for the next 12 hours, with a key explaining each mark.
 - A slider moves the dial through the day; seven day buttons move it through the week, each with that day's low water by daylight.
 - Next low tide: time, height, countdown, and how long the water stays near its lowest.
 - Interactive 30-hour tide graph.
@@ -87,12 +88,11 @@ Luxury Marine is an ad-free tide and coastal planning app that answers one quest
   - IndexedDB to cache forecasts;
   - Leaflet for the map;
   - offline time-zone lookup.
-- **Fonts:** Instrument Serif for headings and figures, Instrument Sans for text.
-- **Palette (racing green and gold):**
-  - backgrounds: Racing Green #0A231C, Deep Green #0F2F26, Ring Green #1B4236;
-  - accents: Gold #D4B26A, Sea Glass #8ED9CF (low water);
-  - text: Ivory #F3F0E6, Sage Silver #AFC2B9;
-  - chart lines: darker steps of these hues, checked for colour-blind contrast.
+- **Fonts:** Jost for text and figures (one step bolder than usual, for reading in sunlight); Cormorant Garamond for the clock numerals and the main headline.
+- **Palette (Chefchaouen):**
+  - backgrounds: chalk blue #DDEBF7 page, white #FFFFFF cards;
+  - ink: indigo #121C52, secondary text #2F3B68 and #3A4675;
+  - accents: blue #2563B8 (actions, selected tab), gold #C98612 (sun), teal #23907F (fishing), light blue #8FC0F2 (low water).
 - **Modular data sources:** each source is one module that returns the same tide format. A new source, for example a licensed official table, plugs in without other changes.
 - **Size:** about 6,600 lines of application code and 390 lines of tests; the production build is 1.4 MB, including fonts and the station list.
 
@@ -108,6 +108,7 @@ Luxury Marine is an ad-free tide and coastal planning app that answers one quest
 | PR #2 (merged) | All of the above |
 | Native apps | Capacitor Android and iOS projects, app icons and splash, alerts delivered by the phone with the app closed, share-sheet calendar export, Android back button, CI build of the APK |
 | Redesign | Racing green and gold palette, Instrument Serif, rounder shapes; the binnacle dial on Overview with a time slider and day strip; new icon and splash colours |
+| Chefchaouen redesign | Light chalk-blue theme with bolder, darker text; the Overview watch with compass, tide gauge and moon; search on Overview and Agadir by default; moon card and solunar periods on Fishing; time between waves and wave size drawings on Surf; new glossary words |
 | Store release | Signed builds and uploads to Play and TestFlight from GitHub Actions, privacy policy (also in Settings), store texts, screenshots; fixed small-phone layout (page wider than the screen on Tides and Locations) |
 
 ### Problems found and fixed along the way

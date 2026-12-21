@@ -9,6 +9,7 @@ import { fishingDays, type FishLabel } from '../lib/activities/fishing';
 import { TimeChart, SERIES } from '../components/TimeChart';
 import { Term } from '../components/Glossary';
 import { IconAlert } from '../components/Icons';
+import { MoonCard, WaveSize, WaveTrain } from '../components/MarineVisuals';
 
 const COMPASS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
 
@@ -107,6 +108,12 @@ export function MarineSurf({ loc, series, cond, now }: { loc: CoastalLocation; s
           </div>
         </div>
       )}
+      {current && (
+        <div className="vis-grid">
+          {current.period !== undefined && <WaveTrain period={current.period} />}
+          <WaveSize height={current.waveHeight} units={units} />
+        </div>
+      )}
 
       <TimeChart
         title="Surf rating by hour"
@@ -169,6 +176,7 @@ export function MarineFishing({ loc, series, cond, now }: { loc: CoastalLocation
       <p className="small muted" style={{ margin: 0 }}>
         Best times from the angler’s traditional rules: <Term id="solunar">solunar periods</Term>, <Term id="golden-hour">dawn and dusk</Term>, <Term id="moving-water">moving water</Term>, the <Term id="flood-fishing">early flood</Term>, new and full moon and an easing barometer. Strong gusts, big waves and storms count against a time.
       </p>
+      <MoonCard loc={loc} now={now} timeFormat={timeFormat} />
       {current && (
         <div className="instruments">
           <div className="instrument">
@@ -176,7 +184,7 @@ export function MarineFishing({ loc, series, cond, now }: { loc: CoastalLocation
             <span className="v"><span className={`chip ${fishChip(current.label)}`}>{current.label}</span></span>
             <span className="s num">{current.score.toFixed(1)} / 10</span>
           </div>
-          <div className="instrument" style={{ gridColumn: 'span 2' }}>
+          <div className="instrument">
             <span className="label">Why</span>
             <span className="s" style={{ color: 'var(--white)', fontSize: 14 }}>{current.reasons.length ? current.reasons.join(' · ') : 'Nothing special this hour'}</span>
             {current.warnings.length > 0 && <span className="s">{current.warnings.join(' · ')}</span>}
@@ -186,7 +194,7 @@ export function MarineFishing({ loc, series, cond, now }: { loc: CoastalLocation
       <TimeChart
         title="Fishing rating by hour, next 3 days"
         subtitle="0–10. Peaks line up with dawn, dusk, solunar periods and the strongest tidal flow."
-        series={[{ id: 'fish', label: 'Fishing rating', color: SERIES[1], kind: 'bars', points: hours.map((h) => ({ t: h.t, v: h.score })), barMs: HOUR }]}
+        series={[{ id: 'fish', label: 'Fishing rating', color: SERIES[2], kind: 'bars', points: hours.map((h) => ({ t: h.t, v: h.score })), barMs: HOUR }]}
         refs={[{ v: 5, label: 'Good' }]}
         from={now - 2 * HOUR} to={now + 3 * DAY} tz={tz} now={now} timeFormat={timeFormat} fmt={(v) => `${v.toFixed(1)} / 10`} zero minSpan={10}
       />

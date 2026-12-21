@@ -42,7 +42,7 @@ export async function initNative(actions: BackActions, onOpenLocation: (location
     import('@capacitor/app'),
     import('@capacitor/local-notifications'),
   ]);
-  SystemBars.setStyle({ style: SystemBarsStyle.Dark }).catch(() => undefined);
+  SystemBars.setStyle({ style: SystemBarsStyle.Light }).catch(() => undefined);
 
   // Android back: close a sheet, then step back through the app, then leave
   // the app in the background (as the Home button does) rather than killing it.

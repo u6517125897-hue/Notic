@@ -2,12 +2,12 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerE
 import { addDays, dayKey, fmtDay, fmtTime, startOfDay, type TimeFormat } from '../lib/time';
 
 /** Chart palette: validated for the dark surface (OKLCH L 0.48–0.70, CVD ΔE ≥ 13). */
-export const SERIES = ['#5FB8AC', '#C89134', '#8B7FD9'] as const;
-const SURFACE = '#0F2F26';
-const GRID = 'rgba(175,194,185,0.12)';
-const AXIS_TEXT = '#8aa398';
-const REF = '#AFC2B9';
-const NIGHT = 'rgba(3,14,11,0.40)';
+export const SERIES = ['#2563B8', '#C98612', '#23907F'] as const;
+const SURFACE = '#FFFFFF';
+const GRID = 'rgba(18,28,82,0.08)';
+const AXIS_TEXT = '#3A4675';
+const REF = '#56658C';
+const NIGHT = 'rgba(18,28,82,0.06)';
 const HOUR = 3_600_000;
 
 export interface ChartPoint {
@@ -260,10 +260,10 @@ export function TimeChart(p: Props) {
                 <text x={x(m.t)} y={pad.t - 7} textAnchor={x(m.t) > width - pad.r - 30 ? 'end' : x(m.t) < pad.l + 30 ? 'start' : 'middle'} fontSize="11" fill={REF}>{m.label}</text>
               </g>
             ))}
-            {now >= from && now <= to && <line x1={x(now)} x2={x(now)} y1={pad.t} y2={pad.t + plotH} stroke="#F3F0E6" strokeWidth={1} opacity={0.5} />}
+            {now >= from && now <= to && <line x1={x(now)} x2={x(now)} y1={pad.t} y2={pad.t + plotH} stroke="#121C52" strokeWidth={1} opacity={0.5} />}
             {cursor !== undefined && (
               <g pointerEvents="none">
-                <line x1={tipX} x2={tipX} y1={pad.t} y2={pad.t + plotH} stroke="#F3F0E6" strokeWidth={1} opacity={0.6} />
+                <line x1={tipX} x2={tipX} y1={pad.t} y2={pad.t + plotH} stroke="#121C52" strokeWidth={1} opacity={0.6} />
                 {tip.map(({ s, q }) => (q && s.kind !== 'bars' ? <circle key={s.id} cx={x(q.t)} cy={y(q.v)} r={4} fill={s.color} stroke={SURFACE} strokeWidth={2} /> : null))}
               </g>
             )}

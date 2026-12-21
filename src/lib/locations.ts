@@ -4,6 +4,20 @@ import { resolveTimezone, type GeoResult } from './providers/openmeteo-condition
 
 const STATE_TZ_FALLBACK = 'UTC';
 
+/** The beach shown on first launch, before anyone has searched. Same id as picking Agadir from Welcome. */
+export const DEFAULT_LOCATION: CoastalLocation = {
+  id: 'pt:30.4150,-9.6050',
+  name: 'Agadir',
+  region: 'Souss-Massa',
+  country: 'Morocco',
+  lat: 30.415,
+  lon: -9.605,
+  timezone: 'Africa/Casablanca',
+  kind: 'point',
+  source: 'auto',
+  addedAt: 0,
+};
+
 export function locationFromPlace(g: GeoResult): CoastalLocation {
   return {
     id: `pt:${g.latitude.toFixed(4)},${g.longitude.toFixed(4)}`,

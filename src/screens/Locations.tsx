@@ -13,13 +13,13 @@ import { IconClose, IconSearch, IconStar, IconTarget } from '../components/Icons
 import { tideState } from '../lib/tide/analysis';
 
 /**
- * CARTO dark basemap. Since September 2026 CARTO stamps tiles requested
+ * CARTO light basemap. Since September 2026 CARTO stamps tiles requested
  * without a key with "API KEY REQUIRED". The key is free (carto.com/basemaps/apikey),
  * public by design, and baked in at build time from VITE_CARTO_KEY
  * (GitHub repository variable CARTO_KEY in CI, .env.local for local builds).
  */
 const CARTO_KEY = (import.meta.env.VITE_CARTO_KEY as string | undefined)?.trim();
-const CARTO_TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png' + (CARTO_KEY ? `?key=${encodeURIComponent(CARTO_KEY)}` : '');
+const CARTO_TILES = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png' + (CARTO_KEY ? `?key=${encodeURIComponent(CARTO_KEY)}` : '');
 import { LocationSettings } from '../components/LocationSettings';
 
 export function Locations() {
@@ -36,7 +36,7 @@ export function Locations() {
     <div className="page">
       <div className="section-head">
         <div>
-          <h1 className="h-section">Coastal locations</h1>
+          <h1 className="h-section">Places</h1>
           <p>Tides change from one beach to the next. Pick the exact stretch of coast you are heading to: an official station where one exists, or any point on the map.</p>
         </div>
       </div>
@@ -201,7 +201,7 @@ function MapPicker({ onAdded, active }: { onAdded(id: string): void; active?: Co
     if (!map || !stations.length) return;
     const layer = L.layerGroup();
     for (const s of stations) {
-      L.circleMarker([s.lat, s.lon], { radius: s.type === 'R' ? 4 : 3, color: '#D4B26A', weight: 1, fillColor: s.observed ? '#8ED9CF' : '#D4B26A', fillOpacity: 0.8 })
+      L.circleMarker([s.lat, s.lon], { radius: s.type === 'R' ? 4 : 3, color: '#121C52', weight: 1, fillColor: s.observed ? '#23907F' : '#2563B8', fillOpacity: 0.8 })
         .on('click', (e) => { L.DomEvent.stopPropagation(e); setPicked({ lat: s.lat, lon: s.lon, station: s }); })
         .bindTooltip(`${s.name}${s.state ? `, ${s.state}` : ''}`)
         .addTo(layer);
@@ -215,7 +215,7 @@ function MapPicker({ onAdded, active }: { onAdded(id: string): void; active?: Co
     const map = mapRef.current;
     if (!map) return;
     marker.current?.remove();
-    if (picked) marker.current = L.circleMarker([picked.lat, picked.lon], { radius: 8, color: '#F3F0E6', weight: 2, fillOpacity: 0 }).addTo(map);
+    if (picked) marker.current = L.circleMarker([picked.lat, picked.lon], { radius: 8, color: '#C0392B', weight: 2, fillOpacity: 0 }).addTo(map);
   }, [picked]);
 
   const near = useMemo(() => (picked && !picked.station ? nearestStations(stations, picked.lat, picked.lon, 3, 60) : []), [picked, stations]);
@@ -239,7 +239,7 @@ function MapPicker({ onAdded, active }: { onAdded(id: string): void; active?: Co
   return (
     <section aria-label="Map" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <div ref={ref} className="map" role="application" aria-label="Map of coastal stations. Click the sea to choose a point." />
-      <div className="small dim">Gold dots are NOAA tide stations (turquoise centre: live water-level sensor). Click any stretch of sea to use the global ocean model there.</div>
+      <div className="small dim">Blue dots are NOAA tide stations (green: a live water-level sensor). Tap any stretch of sea to use the global ocean model there.</div>
       {picked && (
         <div className="panel panel-pad" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div className="toolbar" style={{ justifyContent: 'space-between' }}>

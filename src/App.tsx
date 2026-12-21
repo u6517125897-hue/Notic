@@ -21,7 +21,7 @@ const NAV: { id: Tab; label: string; Icon: typeof IconOverview }[] = [
   { id: 'tides', label: 'Tides', Icon: IconTides },
   { id: 'planner', label: 'Planner', Icon: IconPlanner },
   { id: 'marine', label: 'Marine', Icon: IconMarine },
-  { id: 'locations', label: 'Locations', Icon: IconLocations },
+  { id: 'locations', label: 'Places', Icon: IconLocations },
 ];
 
 export function App() {

@@ -25,13 +25,13 @@ interface Props {
 }
 
 const C = {
-  gold: '#D4B26A',
-  turq: '#8ED9CF',
-  silver: '#AFC2B9',
-  white: '#F3F0E6',
-  grid: 'rgba(175,194,185,0.10)',
-  night: 'rgba(3,14,11,0.45)',
-  surface: '#0F2F26',
+  gold: '#2563B8',
+  turq: '#23907F',
+  silver: '#56658C',
+  white: '#121C52',
+  grid: 'rgba(18,28,82,0.08)',
+  night: 'rgba(18,28,82,0.07)',
+  surface: '#FFFFFF',
 };
 
 function useWidth<T extends HTMLElement>() {
@@ -199,7 +199,7 @@ export function TideChart(props: Props) {
         )}
         {midnights.map((m) => (
           <g key={m}>
-            <line x1={x(m)} x2={x(m)} y1={pad.t} y2={pad.t + ih} stroke="rgba(175,194,185,0.22)" />
+            <line x1={x(m)} x2={x(m)} y1={pad.t} y2={pad.t + ih} stroke="rgba(18,28,82,0.16)" />
             {!compact && <text x={x(m) + 6} y={pad.t + 14} fontSize="11.5" fill={C.silver}>{fmtDay(m, tz, { weekday: 'short', day: 'numeric' })}</text>}
           </g>
         ))}
@@ -207,14 +207,14 @@ export function TideChart(props: Props) {
         <g clipPath={`url(#clip-${from})`}>
           {/* low-water windows */}
           {lowBands.map(({ a, b, c }) => (
-            <rect key={c.low.t} x={x(a)} y={pad.t} width={Math.max(0, x(b) - x(a))} height={ih} fill="rgba(212,178,106,0.07)" />
+            <rect key={c.low.t} x={x(a)} y={pad.t} width={Math.max(0, x(b) - x(a))} height={ih} fill="rgba(143,192,242,0.22)" />
           ))}
           {/* falling / rising washes */}
           {segments.map((s, i) => (
             <path
               key={`a${i}`}
               d={`${path(s.pts)}L${x(s.pts[s.pts.length - 1].t)},${pad.t + ih}L${x(s.pts[0].t)},${pad.t + ih}Z`}
-              fill={s.dir === 'rising' ? 'rgba(142,217,207,0.16)' : 'rgba(175,194,185,0.08)'}
+              fill={s.dir === 'rising' ? 'rgba(35,144,127,0.12)' : 'rgba(37,99,184,0.07)'}
             />
           ))}
           {model && model.length > 1 && <path d={path(model)} fill="none" stroke={C.white} strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="1 4" strokeLinecap="round" />}
@@ -296,12 +296,12 @@ export function TideChart(props: Props) {
 export function ChartLegend({ series, showObserved, showModel }: { series: TideSeries; showObserved?: boolean; showModel?: boolean }) {
   return (
     <div className="chart-legend" aria-hidden="true">
-      <span><i className="ln" style={{ borderColor: '#AFC2B9' }} />Falling</span>
-      <span><i className="ln" style={{ borderColor: '#8ED9CF' }} />Rising</span>
-      <span><i className="sw" style={{ background: 'rgba(212,178,106,0.35)' }} />Low-water window</span>
-      <span><i className="sw" style={{ background: 'rgba(3,14,11,0.9)', border: '1px solid rgba(175,194,185,0.3)' }} />Night</span>
-      {showObserved && series.observed && <span><i className="ln" style={{ borderColor: '#F3F0E6' }} />Observed</span>}
-      {showModel && series.modelTotal && <span><i className="ln" style={{ borderColor: 'rgba(243,240,230,0.5)', borderTopStyle: 'dotted' }} />Model incl. weather</span>}
+      <span><i className="ln" style={{ borderColor: '#56658C' }} />Falling</span>
+      <span><i className="ln" style={{ borderColor: '#23907F' }} />Rising</span>
+      <span><i className="sw" style={{ background: 'rgba(143,192,242,0.6)' }} />Low-water window</span>
+      <span><i className="sw" style={{ background: 'rgba(18,28,82,0.12)', border: '1px solid rgba(18,28,82,0.2)' }} />Night</span>
+      {showObserved && series.observed && <span><i className="ln" style={{ borderColor: '#121C52' }} />Observed</span>}
+      {showModel && series.modelTotal && <span><i className="ln" style={{ borderColor: 'rgba(18,28,82,0.5)', borderTopStyle: 'dotted' }} />Model incl. weather</span>}
     </div>
   );
 }

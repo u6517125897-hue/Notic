@@ -5,7 +5,8 @@ import { lowTideCycles } from '../lib/tide/analysis';
 import { fmtDay, fmtDuration, fmtTime, isSameDay, HOUR, dayKey } from '../lib/time';
 import { fmtHeight, fmtSpeed, fmtTemp, compass } from '../lib/format';
 import { TideChart, ChartLegend } from '../components/TideChart';
-import { Binnacle } from '../components/Binnacle';
+import { Watch } from '../components/Watch';
+import { PlaceSearch } from '../components/PlaceSearch';
 import { ConfidenceBadge, ErrorBlock, LoadingBlock, SafetyNote } from '../components/DataNotice';
 import { IconWindArrow } from '../components/Icons';
 import { conditionsAt, weatherLabel } from '../lib/providers/openmeteo-conditions';
@@ -24,8 +25,8 @@ export function Overview({ loc }: { loc: CoastalLocation }) {
   const setTidesDay = useStore((s) => s.setTidesDay);
   const tz = loc.timezone;
 
-  if (tides.error) return <div className="page"><ErrorBlock message={tides.error} onRetry={tides.refresh} /></div>;
-  if (!tides.data) return <div className="page" aria-busy="true"><LoadingBlock height={300} /><LoadingBlock height={340} /></div>;
+  if (tides.error) return <div className="page"><div className="ov"><PlaceSearch /></div><ErrorBlock message={tides.error} onRetry={tides.refresh} /></div>;
+  if (!tides.data) return <div className="page" aria-busy="true"><div className="ov"><PlaceSearch /><LoadingBlock height={420} /></div><LoadingBlock height={300} /></div>;
 
   const s = tides.data;
   const narrow = window.innerWidth < 700;
@@ -42,17 +43,20 @@ export function Overview({ loc }: { loc: CoastalLocation }) {
 
   return (
     <div className="page">
+      <div className="ov">
+      <PlaceSearch />
       {Date.now() - s.fetchedAt > 12 * HOUR && (
         <div className="notice info" role="status">
           <p>Showing the forecast saved {fmtDay(s.fetchedAt, tz)} at {t(s.fetchedAt)}: {navigator.onLine ? 'the tide service could not be reached just now.' : 'you are offline.'} Tide predictions stay valid; weather may be out of date.</p>
         </div>
       )}
-      <Binnacle loc={loc} series={s} cond={cond.data} now={now} units={units} timeFormat={timeFormat} />
+      <Watch loc={loc} series={s} cond={cond.data} now={now} units={units} timeFormat={timeFormat} />
       {obs && predAtObs !== undefined && (
-        <p className="small dim" style={{ margin: '-8px 0 0' }}>
+        <p className="small dim" style={{ margin: 0, padding: '0 6px' }}>
           Measured by the tide gauge: {fmtHeight(obs.h, units)} at {t(obs.t)}, {fmtHeight(Math.abs(obs.h - predAtObs), units)} {obs.h >= predAtObs ? 'above' : 'below'} the prediction.
         </p>
       )}
+      </div>
 
       <section className="chart-panel" aria-labelledby="cycle-title">
         <div className="chart-head">

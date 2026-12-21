@@ -13,30 +13,30 @@ const config: CapacitorConfig = {
   appId: 'app.luxurymarine.tides',
   appName: 'Luxury Marine',
   webDir: 'dist',
-  backgroundColor: '#0A231C',
+  backgroundColor: '#DDEBF7',
   android: {
-    backgroundColor: '#0A231C',
+    backgroundColor: '#DDEBF7',
   },
   ios: {
-    backgroundColor: '#0A231C',
+    backgroundColor: '#DDEBF7',
     contentInset: 'never',
   },
   plugins: {
     SplashScreen: {
       launchShowDuration: 600,
       launchAutoHide: true,
-      backgroundColor: '#0A231C',
+      backgroundColor: '#DDEBF7',
       showSpinner: false,
     },
-    // Light status-bar text on the navy app. The page draws under the bars
+    // Dark status-bar text on the light blue app. The page draws under the bars
     // (viewport-fit=cover) and pads itself with env(safe-area-inset-*).
     SystemBars: {
-      style: 'DARK',
+      style: 'LIGHT',
       initialViewportFitValueHint: 'cover',
     },
     LocalNotifications: {
       smallIcon: 'ic_stat_tide',
-      iconColor: '#D4B26A',
+      iconColor: '#2563B8',
     },
   },
 };
