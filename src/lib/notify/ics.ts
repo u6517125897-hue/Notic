@@ -1,4 +1,5 @@
 import type { ScheduledNotification } from './reminders';
+import { isNative, shareTextFile } from '../native';
 
 const stamp = (t: number) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
@@ -39,4 +40,14 @@ export function downloadFile(name: string, content: string, type = 'text/calenda
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/**
+ * Hand a calendar file to the user: a download in the browser, the share sheet
+ * in the native apps (where downloads go nowhere useful).
+ */
+export async function exportCalendar(name: string, content: string, title = 'Add to calendar') {
+  if (isNative()) return shareTextFile(name, content, title);
+  downloadFile(name, content);
+  return true;
 }

@@ -20,7 +20,7 @@ const jobs = [
     // iOS rounds corners itself and shows transparency as black: draw a square, full-bleed background.
     if (!fullBleed) svg = svg.replace(/<rect width="512" height="512" rx="96"/, '<rect width="512" height="512"');
     await page.setViewportSize({ width: size, height: size });
-    await page.setContent(`<html><body style="margin:0;background:#071521">${svg.replace('<svg ', `<svg width="${size}" height="${size}" `)}</body></html>`);
+    await page.setContent(`<html><body style="margin:0;background:#0A231C">${svg.replace('<svg ', `<svg width="${size}" height="${size}" `)}</body></html>`);
     await page.screenshot({ path: path.join(pub, out), omitBackground: false, clip: { x: 0, y: 0, width: size, height: size } });
     console.log('wrote', out);
   }

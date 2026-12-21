@@ -5,6 +5,7 @@ import type { Units } from '../lib/format';
 import type { TimeFormat } from '../lib/time';
 import type { Reminder } from '../lib/notify/reminders';
 import type { ApiKeys } from '../lib/providers/registry';
+import { DEFAULT_LOCATION } from '../lib/locations';
 
 export type Tab = 'overview' | 'tides' | 'planner' | 'marine' | 'locations';
 export type MarineView = 'forecast' | 'charts' | 'surf' | 'fishing';
@@ -58,9 +59,11 @@ export const useStore = create<State>()(
   persist(
     (set) => ({
       tab: 'overview',
-      locations: [],
-      favorites: [],
-      recents: [],
+      // A first launch opens on Agadir; search replaces it or adds others.
+      locations: [DEFAULT_LOCATION],
+      activeId: DEFAULT_LOCATION.id,
+      favorites: [DEFAULT_LOCATION.id],
+      recents: [DEFAULT_LOCATION.id],
       compare: [],
       reminders: [],
       settings: { units: 'metric', timeFormat: '24h', keys: {}, plannerDuration: 2, plannerHorizon: 30, daylightOnly: true, surfLevel: 'intermediate', chartDays: 7 },

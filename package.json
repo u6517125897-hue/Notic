@@ -12,8 +12,16 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
-    "@fontsource/bodoni-moda": "^5.3.1",
-    "@fontsource/instrument-sans": "^5.3.1",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/jost": "^5.3.1",
     "@photostructure/tz-lookup": "^11.8.0",
     "idb-keyval": "^6.3.0",
     "leaflet": "^1.9.4",
@@ -22,6 +30,8 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
     "@types/leaflet": "^1.9.23",
     "@types/react": "^18.3.33",
     "@types/react-dom": "^18.3.7",

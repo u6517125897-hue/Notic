@@ -23,8 +23,8 @@ export function MoonDisc({ phase, size = 44 }: { phase: number; size?: number })
   const lit = `M${c},${c - r} A${r},${r} 0 0 ${waxing ? 1 : 0} ${c},${c + r} A${rx},${r} 0 0 ${k > 0 === waxing ? 0 : 1} ${c},${c - r}Z`;
   return (
     <svg className="moon-disc" width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={moonPhaseName(phase)}>
-      <circle cx={c} cy={c} r={r} fill="#071521" stroke="rgba(174,187,197,0.35)" />
-      <path d={lit} fill="#F4F6F7" opacity="0.9" />
+      <circle cx={c} cy={c} r={r} fill="#1E2A66" stroke="#1E2A66" />
+      <path d={lit} fill="#FBEBC6" />
     </svg>
   );
 }
@@ -164,7 +164,7 @@ function MarineForecast({ loc, cond, now }: { loc: CoastalLocation; cond: Async<
         <h2 id="wx-h" className="h-sub">Weather</h2>
         <Strip hours={hours} now={now} tz={tz} label="Hourly weather" render={(h) => (
           <>
-            <Bar v={h.precipitation} max={maxRain} color="rgba(73,197,193,0.6)" />
+            <Bar v={h.precipitation} max={maxRain} color="rgba(37,99,184,0.55)" />
             <span className="big num">{fmtTemp(h.temperature, units)}</span>
             <span className="g num">{h.precipitation ? `${h.precipitation.toFixed(1)} mm` : h.precipitationProbability !== undefined ? `${h.precipitationProbability}%` : '—'}</span>
             <span className="g num">{h.cloudCover !== undefined ? `${Math.round(h.cloudCover)}% cl` : '—'}</span>

@@ -24,7 +24,7 @@ It takes about 15 minutes. Everything happens on the phone.
 1. In Safari, tap **Share** (the square with an arrow), then **Add to Home Screen**, then **Add**.
 2. Open **Tides** from the Home Screen.
 3. Check:
-   - [ ] The icon is the gold ring with the turquoise wave on a dark background.
+   - [ ] The icon is the gold ring with the sea-glass wave on a dark green background.
    - [ ] It opens full screen, without Safari's address bar.
    - [ ] The top bar sits below the clock and notch, and the bottom tabs sit above the home bar.
    - [ ] Your beach is there again. The Home Screen app keeps its own data, separate from Safari, so add the beach again if needed.

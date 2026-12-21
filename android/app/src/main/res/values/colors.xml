@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Luxury Marine palette: Chefchaouen chalk blue, indigo ink, sea blue -->
+    <color name="colorPrimary">#DDEBF7</color>
+    <color name="colorPrimaryDark">#DDEBF7</color>
+    <color name="colorAccent">#2563B8</color>
+</resources>

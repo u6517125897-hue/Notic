@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { uid, useStore } from '../state/store';
 import { describeReminder, REMINDER_LABEL, type Reminder, type ReminderKind, type ScheduledNotification } from '../lib/notify/reminders';
-import { notificationPermission, requestPermission, sendTest, registerBackgroundSync, type PermissionState } from '../lib/notify/scheduler';
-import { buildIcs, downloadFile } from '../lib/notify/ics';
+import { checkPermission, notificationPermission, requestPermission, sendTest, registerBackgroundSync, NATIVE_LIMIT, type PermissionState } from '../lib/notify/scheduler';
+import { buildIcs, exportCalendar } from '../lib/notify/ics';
 import { fmtDay, fmtTime, dayKey } from '../lib/time';
 import { Sheet } from './Sheet';
 import { isIOS, isStandalone } from '../lib/platform';
+import { isNative, nativePlatform } from '../lib/native';
 
 export function RemindersSheet({ onClose, queue }: { onClose(): void; queue: ScheduledNotification[] }) {
   const { reminders, locations, activeId } = useStore();
@@ -14,8 +15,10 @@ export function RemindersSheet({ onClose, queue }: { onClose(): void; queue: Sch
   const removeReminder = useStore((s) => s.removeReminder);
   const timeFormat = useStore((s) => s.settings.timeFormat);
   const [perm, setPerm] = useState<PermissionState>(notificationPermission());
-  const ios = isIOS();
-  const standalone = isStandalone();
+  const native = isNative();
+  const ios = native ? nativePlatform() === 'ios' : isIOS();
+  // Safari tab on iPhone: notifications need the Home Screen app first.
+  const iosTab = ios && !native && !isStandalone();
   const [bg, setBg] = useState<boolean>();
   const [kind, setKind] = useState<ReminderKind>('before-low');
   const [locId, setLocId] = useState(activeId ?? locations[0]?.id ?? '');
@@ -24,6 +27,7 @@ export function RemindersSheet({ onClose, queue }: { onClose(): void; queue: Sch
   const [date, setDate] = useState('');
   const [daylightOnly, setDaylightOnly] = useState(true);
 
+  useEffect(() => { void checkPermission().then(setPerm); }, []);
   useEffect(() => { if (perm === 'granted') registerBackgroundSync().then(setBg); }, [perm]);
 
   const enable = async () => setPerm(await requestPermission());
@@ -35,25 +39,27 @@ export function RemindersSheet({ onClose, queue }: { onClose(): void; queue: Sch
   const locName = (id: string) => locations.find((l) => l.id === id)?.name ?? 'Removed location';
   const exportIcs = (r: Reminder) => {
     const items = queue.filter((q) => q.reminderId === r.id);
-    downloadFile(`tide-reminders-${r.kind}.ics`, buildIcs(items, `${locName(r.locationId)} tides`));
+    void exportCalendar(`tide-reminders-${r.kind}.ics`, buildIcs(items, `${locName(r.locationId)} tides`));
   };
 
   return (
     <Sheet title="Tide reminders" onClose={onClose}>
       <div className={`notice ${perm === 'granted' ? 'info' : ''}`}>
-        {ios && !standalone && (
+        {iosTab && (
           <p>
             On iPhone, notifications only work once the app is on your Home Screen: tap the Share button in Safari, choose “Add to Home Screen”, then open Tides from the Home Screen and come back here. Until then, use “Add to calendar”.
           </p>
         )}
-        {perm === 'unsupported' && !(ios && !standalone) && <p>This browser cannot show notifications. Use “Add to calendar”: your calendar app will alert you instead.</p>}
-        {perm === 'denied' && !(ios && !standalone) && <p>Notifications are blocked for this app. {ios ? 'Allow them in the iPhone Settings app, under Notifications → Tides,' : 'Allow them in your browser settings,'} or use “Add to calendar”.</p>}
-        {perm === 'default' && !(ios && !standalone) && <p>Allow notifications to be alerted before low tides. <button className="btn" style={{ marginLeft: 6 }} onClick={enable}>Allow notifications</button></p>}
+        {perm === 'unsupported' && !iosTab && <p>This browser cannot show notifications. Use “Add to calendar”: your calendar app will alert you instead.</p>}
+        {perm === 'denied' && !iosTab && <p>Notifications are blocked for this app. {ios ? 'Allow them in the iPhone Settings app, under Notifications → Tides,' : native ? 'Allow them in the phone’s Settings app, under Apps → Tides → Notifications,' : 'Allow them in your browser settings,'} or use “Add to calendar”.</p>}
+        {perm === 'default' && !iosTab && <p>Allow notifications to be alerted before low tides. <button className="btn" style={{ marginLeft: 6 }} onClick={enable}>Allow notifications</button></p>}
         {perm === 'granted' && (
           <>
             <p>
               Notifications are on.{' '}
-              {bg
+              {native
+                ? `Alerts are scheduled on this phone and arrive even when the app is closed. Up to ${NATIVE_LIMIT} upcoming alerts are set at a time; opening the app tops them up with the latest forecast.`
+                : bg
                 ? 'Installed on this device, alerts also arrive in the background.'
                 : ios
                   ? 'On iPhone, alerts fire only while the app is open. For alerts when it is closed, use “Add to calendar” on a reminder: your Calendar app will remind you.'

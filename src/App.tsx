@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useActiveLocation, useStore, type Tab } from './state/store';
 import { useReminderEngine } from './state/reminderEngine';
 import { useNow } from './state/hooks';
@@ -13,13 +13,15 @@ import { SettingsSheet } from './components/SettingsSheet';
 import { RemindersSheet } from './components/RemindersSheet';
 import { GlossarySheet } from './components/Glossary';
 import { fmtTime, fmtTzName } from './lib/time';
+import { closeTopSheet } from './components/Sheet';
+import { initNative } from './lib/native';
 
 const NAV: { id: Tab; label: string; Icon: typeof IconOverview }[] = [
   { id: 'overview', label: 'Overview', Icon: IconOverview },
   { id: 'tides', label: 'Tides', Icon: IconTides },
   { id: 'planner', label: 'Planner', Icon: IconPlanner },
   { id: 'marine', label: 'Marine', Icon: IconMarine },
-  { id: 'locations', label: 'Locations', Icon: IconLocations },
+  { id: 'locations', label: 'Places', Icon: IconLocations },
 ];
 
 export function App() {
@@ -32,6 +34,26 @@ export function App() {
   const queue = useReminderEngine();
   const [sheet, setSheet] = useState<'settings' | 'reminders'>();
   const openGlossary = useStore((s) => s.openGlossary);
+
+  // Android and iOS app shells only: back button, status bar, alert taps.
+  useEffect(() => {
+    void initNative(
+      {
+        closeSheet: closeTopSheet,
+        stepBack: () => {
+          const s = useStore.getState();
+          if (s.tab === 'marine' && s.marineView !== 'forecast') return s.setMarineView('forecast'), true;
+          if (s.tab !== 'overview') return s.setTab('overview'), window.scrollTo({ top: 0 }), true;
+          return false;
+        },
+      },
+      (locationId) => {
+        const s = useStore.getState();
+        if (s.locations.some((l) => l.id === locationId)) s.activate(locationId);
+        s.setTab('overview');
+      },
+    );
+  }, []);
 
   const screen = (() => {
     if (tab === 'locations') return <Locations />;
